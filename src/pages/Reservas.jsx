@@ -1,237 +1,104 @@
 import { useState } from "react";
+import SEO from "../components/SEO.jsx";
+import { useForm } from "../components/useForm.js";
+import { useToast } from "../components/Toast.jsx";
+
+const tiposHabitacion = [
+  { value: "suite", label: "Suite Presidencial" },
+  { value: "doble", label: "Doble Deluxe" },
+  { value: "familiar", label: "Familiar" },
+];
 
 function Reservas() {
-  const [formData, setFormData] = useState({
-    nombre: "",
-    email: "",
-    telefono: "",
-    fechaEntrada: "",
-    fechaSalida: "",
-    tipoHabitacion: "suite",
-    personas: 1,
+  const { values, errors, handleChange, handleBlur, validate, reset } = useForm({
+    nombre: "", email: "", telefono: "", fechaEntrada: "", fechaSalida: "", tipoHabitacion: "suite", personas: 1,
   });
+  const { toast } = useToast();
 
-  const [mensajeConfirmacion, setMensajeConfirmacion] = useState("");
-
-  const tiposHabitacion = [
-    { value: "suite", label: "Suite Presidencial" },
-    { value: "doble", label: "Habitación Doble Deluxe" },
-    { value: "familiar", label: "Habitación Familiar" },
-  ];
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  }
-
-  function handleSubmit(e) {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    // Validaciones simples
-    if (
-      !formData.nombre ||
-      !formData.email ||
-      !formData.fechaEntrada ||
-      !formData.fechaSalida
-    ) {
-      alert("Por favor, completa todos los campos obligatorios.");
-      return;
-    }
-
-    if (formData.fechaEntrada > formData.fechaSalida) {
-      alert("La fecha de entrada no puede ser posterior a la fecha de salida.");
-      return;
-    }
-
-    // Aquí iría la lógica para enviar la reserva a backend o API
-    // Por ahora solo simulamos confirmación
-    setMensajeConfirmacion(
-      `Gracias, ${formData.nombre}. Tu reserva para la ${
-        tiposHabitacion.find((t) => t.value === formData.tipoHabitacion).label
-      } desde ${formData.fechaEntrada} hasta ${
-        formData.fechaSalida
-      } ha sido recibida. Nos contactaremos pronto.`
-    );
-
-    // Reset formulario
-    setFormData({
-      nombre: "",
-      email: "",
-      telefono: "",
-      fechaEntrada: "",
-      fechaSalida: "",
-      tipoHabitacion: "suite",
-      personas: 1,
+    const valid = validate({
+      nombre: { required: true, message: "El nombre es obligatorio" },
+      email: { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Email inválido" },
+      fechaEntrada: { required: true, message: "Selecciona fecha de entrada" },
+      fechaSalida: { required: true, message: "Selecciona fecha de salida" },
     });
-  }
+    if (!valid) return;
+    if (values.fechaEntrada > values.fechaSalida) {
+      toast("La fecha de entrada no puede ser posterior a la de salida", "error");
+      return;
+    }
+    toast(
+      `Reserva recibida para ${tiposHabitacion.find((t) => t.value === values.tipoHabitacion).label} del ${values.fechaEntrada} al ${values.fechaSalida}. Te contactaremos pronto.`,
+      "success"
+    );
+    reset();
+  };
+
+  const inputClass = (field) =>
+    `w-full px-4 py-3 bg-white/5 border ${errors[field] ? "border-red-500/50" : "border-white/10"} rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all text-sm text-white placeholder:text-gray-600`;
 
   return (
-    <main className="min-h-screen px-6 py-20 max-w-3xl mx-auto">
-      <div className="text-center mb-12 bg-gray-100 p-15 rounded-lg shadow-lg">
-        <h1 className="font-serif text-4xl mb-3 font-bold">
-          Reserva tu estancia
-        </h1>
-        <p className="mb-12 text-center">
-          Completa el formulario y confirma tu reserva en pocos pasos.
-        </p>
+    <main className="pt-28 pb-20 px-6 min-h-screen bg-[#0a0a0a]">
+      <SEO title="Reservas - GranDestino Hotel" />
+      <div className="max-w-lg mx-auto">
+        <div className="text-center mb-12">
+          <span className="text-amber-400 text-sm font-medium tracking-widest uppercase">Reserva</span>
+          <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-white mt-3 mb-4">Reserva tu estancia</h1>
+          <p className="text-gray-400">Completa el formulario y confirma tu reserva.</p>
+        </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-white shadow-md rounded-lg p-8 space-y-6 "
-        >
-          {/* Nombre */}
+        <form onSubmit={handleSubmit} className="glass rounded-2xl p-8 space-y-5">
           <div>
-            <label
-              htmlFor="nombre"
-              className="block mb-1 font-semibold text-gray-700"
-            >
-              Nombre completo <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="nombre"
-              name="nombre"
-              value={formData.nombre}
-              onChange={handleChange}
-              placeholder="Tu nombre completo"
-              className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
-              required
-            />
+            <label className="block text-sm font-medium text-gray-300 mb-1">Nombre completo <span className="text-red-400">*</span></label>
+            <input type="text" name="nombre" value={values.nombre} onChange={handleChange} onBlur={handleBlur} placeholder="Tu nombre" className={inputClass("nombre")} />
+            {errors.nombre && <p className="text-red-400 text-xs mt-1">{errors.nombre}</p>}
           </div>
 
-          {/* Email */}
-          <div>
-            <label
-              htmlFor="email"
-              className="block mb-1 font-semibold text-gray-700"
-            >
-              Correo electrónico <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="tu@email.com"
-              className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
-              required
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-1">Email <span className="text-red-400">*</span></label>
+              <input type="email" name="email" value={values.email} onChange={handleChange} onBlur={handleBlur} placeholder="tu@email.com" className={inputClass("email")} />
+              {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-1">Teléfono</label>
+              <input type="tel" name="telefono" value={values.telefono} onChange={handleChange} placeholder="+57 300..." className={inputClass("telefono")} />
+            </div>
           </div>
 
-          {/* Teléfono */}
-          <div>
-            <label
-              htmlFor="telefono"
-              className="block mb-1 font-semibold text-gray-700"
-            >
-              Teléfono
-            </label>
-            <input
-              type="tel"
-              id="telefono"
-              name="telefono"
-              value={formData.telefono}
-              onChange={handleChange}
-              placeholder="+57 300 123 4567"
-              className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-1">Entrada <span className="text-red-400">*</span></label>
+              <input type="date" name="fechaEntrada" value={values.fechaEntrada} onChange={handleChange} onBlur={handleBlur} className={`${inputClass("fechaEntrada")} [color-scheme:dark]`} />
+              {errors.fechaEntrada && <p className="text-red-400 text-xs mt-1">{errors.fechaEntrada}</p>}
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-1">Salida <span className="text-red-400">*</span></label>
+              <input type="date" name="fechaSalida" value={values.fechaSalida} onChange={handleChange} onBlur={handleBlur} className={`${inputClass("fechaSalida")} [color-scheme:dark]`} />
+              {errors.fechaSalida && <p className="text-red-400 text-xs mt-1">{errors.fechaSalida}</p>}
+            </div>
           </div>
 
-          {/* Fecha entrada */}
-          <div>
-            <label
-              htmlFor="fechaEntrada"
-              className="block mb-1 font-semibold text-gray-700"
-            >
-              Fecha de entrada <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="date"
-              id="fechaEntrada"
-              name="fechaEntrada"
-              value={formData.fechaEntrada}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
-              required
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-1">Tipo</label>
+              <select name="tipoHabitacion" value={values.tipoHabitacion} onChange={handleChange} className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none text-sm text-white">
+                {tiposHabitacion.map(({ value, label }) => (
+                  <option key={value} value={value} className="bg-gray-900">{label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-1">Personas</label>
+              <input type="number" name="personas" min={1} max={10} value={values.personas} onChange={handleChange} className={inputClass("personas")} />
+            </div>
           </div>
 
-          {/* Fecha salida */}
-          <div>
-            <label
-              htmlFor="fechaSalida"
-              className="block mb-1 font-semibold text-gray-700"
-            >
-              Fecha de salida <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="date"
-              id="fechaSalida"
-              name="fechaSalida"
-              value={formData.fechaSalida}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
-              required
-            />
-          </div>
-
-          {/* Tipo habitación */}
-          <div>
-            <label
-              htmlFor="tipoHabitacion"
-              className="block mb-1 font-semibold text-gray-700"
-            >
-              Tipo de habitación
-            </label>
-            <select
-              id="tipoHabitacion"
-              name="tipoHabitacion"
-              value={formData.tipoHabitacion}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
-            >
-              {tiposHabitacion.map(({ value, label }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Personas */}
-          <div>
-            <label
-              htmlFor="personas"
-              className="block mb-1 font-semibold text-gray-700"
-            >
-              Número de personas
-            </label>
-            <input
-              type="number"
-              id="personas"
-              name="personas"
-              value={formData.personas}
-              onChange={handleChange}
-              min={1}
-              max={10}
-              className="w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 rounded-md transition"
-          >
+          <button type="submit" className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/25 mt-2">
             Confirmar Reserva
           </button>
         </form>
-
-        {mensajeConfirmacion && (
-          <div className="mt-8 bg-green-100 border border-green-400 text-green-700 p-4 rounded-md text-center">
-            {mensajeConfirmacion}
-          </div>
-        )}
       </div>
     </main>
   );

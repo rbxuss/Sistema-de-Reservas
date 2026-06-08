@@ -1,111 +1,103 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Grid } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/grid";
 import "swiper/css/autoplay";
 
 const secciones = [
   {
     titulo: "Habitaciones",
-    descripcion: "Confort y elegancia en cada detalle.",
     imagenes: [
-      {
-        src: "src/assets/Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg",
-        alt: "Suite principal",
-      },
-      {
-        src: "src/assets/habitacion-estandar-twin.jpg",
-        alt: "Habitación Twin",
-      },
-      {
-        src: "src/assets/HabitaciónconVistaalMar.jpg  ",
-        alt: "Vista al río",
-      },
-      {
-        src: "src/assets/HabitaciónEcoFriendly.avif",
-        alt: "Habitación Familiar",
-      },
+      "src/assets/Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg",
+      "src/assets/habitacion-estandar-twin.jpg",
+      "src/assets/HabitaciónconVistaalMar.jpg",
+      "src/assets/HabitaciónEcoFriendly.avif",
     ],
   },
   {
     titulo: "Áreas Comunes",
-    descripcion: "Espacios diseñados para el relax y la convivencia.",
     imagenes: [
-      { src: "src/assets/zonacomun.webp", alt: "Lobby moderno" },
-      { src: "src/assets/gimnasio.jpg", alt: "Gimnasio equipado" },
-      { src: "src/assets/spa.jpg", alt: "Spa de lujo" },
-      { src: "src/assets/restaurante.jpg", alt: "Bar con terraza" },
+      "src/assets/zonacomun.webp",
+      "src/assets/gimnasio.jpg",
+      "src/assets/spa.jpg",
+      "src/assets/restaurante.jpg",
     ],
   },
   {
     titulo: "Eventos",
-    descripcion: "Salones adaptables para bodas, reuniones y más.",
     imagenes: [
-      { src: "src/assets/Eventos.jpg", alt: "Evento corporativo" },
-      { src: "src/assets/BodasyCelebraciones.jpg", alt: "Boda en jardín" },
-      { src: "src/assets/NochesTemáticas.webp", alt: "Salón de conferencias" },
+      "src/assets/Eventos.jpg",
+      "src/assets/BodasyCelebraciones.jpg",
+      "src/assets/NochesTemáticas.webp",
     ],
   },
   {
     titulo: "Gastronomía",
-    descripcion: "Una experiencia culinaria inigualable.",
     imagenes: [
-      { src: "/img/restaurante.jpg", alt: "Restaurante gourmet" },
-      { src: "/img/restaurante2.jpg", alt: "Chef en acción" },
-      { src: "/img/plato.jpg", alt: "Plato de autor" },
+      "src/assets/restaurante.jpg",
+      "src/assets/NochesTemáticas.webp",
+      "src/assets/spa.jpg",
+    ],
+  },
+  {
+    titulo: "Exteriores",
+    imagenes: [
+      "src/assets/exterior.jpg",
+      "src/assets/Piscina_iluminada-1024x538.webp",
+      "src/assets/areadeentrenimiento.jpg",
     ],
   },
 ];
 
+import SEO from "../components/SEO.jsx";
+
 function Galeria() {
   return (
-    <main className="px-4 py-20 max-w-7xl mx-auto space-y-24">
-      <h2 className="font-serif text-4xl mb-3 font-bold text-center mb-12">
-        Galería de Espacios
-      </h2>
+    <main className="pt-28 pb-20 px-6 min-h-screen bg-[#0a0a0a]">
+      <SEO title="Galería - GranDestino Hotel" />
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <span className="text-amber-400 text-sm font-medium tracking-widest uppercase">Visual</span>
+          <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-white mt-3 mb-4">
+            Galería de Espacios
+          </h1>
+          <p className="text-gray-400 max-w-xl mx-auto">Conoce cada rincón de GranDestino.</p>
+        </div>
 
-      {secciones.map((sec, idx) => (
-        <section key={idx}>
-          <div className="text-center mb-6">
-            <h3 className="text-3xl font-semibold text-gray-800">
-              {sec.titulo}
-            </h3>
-            <p className="text-gray-500">{sec.descripcion}</p>
-          </div>
+        {secciones.map((sec, idx) => (
+          <section key={idx} className="mb-20">
+            <div className="text-center mb-8">
+              <h3 className="text-2xl font-semibold text-white">{sec.titulo}</h3>
+            </div>
 
-          <Swiper
-            modules={[Grid, Autoplay]}
-            autoplay={{ delay: 4000, disableOnInteraction: false }}
-            loop={true}
-            grid={{ rows: 2, fill: "row" }}
-            spaceBetween={20}
-            slidesPerView={4}
-            breakpoints={{
-              320: { slidesPerView: 1, grid: { rows: 1 } },
-              640: { slidesPerView: 2, grid: { rows: 1 } },
-              1024: { slidesPerView: 4, grid: { rows: 2 } },
-            }}
-            className="cursor-grab"
-          >
-            {sec.imagenes.map(({ src, alt }, i) => (
-              <SwiperSlide
-                key={i}
-                className="relative overflow-hidden rounded-xl shadow-md group"
-              >
-                <img
-                  src={src}
-                  alt={alt}
-                  loading="lazy"
-                  className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-sm p-2 text-center">
-                  {alt}
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </section>
-      ))}
+            <Swiper
+              modules={[Autoplay]}
+              autoplay={{ delay: 4000, disableOnInteraction: false }}
+              loop={sec.imagenes.length > 1}
+              spaceBetween={16}
+              slidesPerView={1}
+              breakpoints={{
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+              }}
+              className="cursor-grab"
+            >
+              {sec.imagenes.map((src, i) => (
+                <SwiperSlide key={i}>
+                  <div className="relative overflow-hidden rounded-2xl group h-72">
+                    <img
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </section>
+        ))}
+      </div>
     </main>
   );
 }
