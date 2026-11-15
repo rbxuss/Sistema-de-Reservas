@@ -38,21 +38,32 @@ Construir una aplicación web moderna, modular y funcional, que permita gestiona
 
 ```
 sistema-reservas/
-├── client/                  # Frontend (React + Vite)
-│   ├── src/
-│   │   ├── components/      # Componentes reutilizables
-│   │   ├── pages/           # Páginas del sistema
-│   │   ├── services/        # Conexión a la API
-│   │   └── App.jsx          # Componente raíz
-│   └── vite.config.js       # Configuración de Vite
-├── server/                  # Backend (Node.js + Express)
-│   ├── controllers/         # Lógica de negocio por recurso
-│   ├── models/              # Esquemas o modelos de datos
-│   ├── routes/              # Rutas de la API
-│   ├── config/              # Configuraciones generales (DB, etc.)
-│   └── index.js             # Punto de entrada del servidor
+├── src/                     # Frontend (React + Vite)
+│   ├── components/          # Componentes reutilizables
+│   ├── pages/               # Páginas del sistema
+│   └── ...
+├── backend/                 # API REST (Node.js + Express)
+│   ├── config/              # Variables de entorno y pool de MySQL
+│   ├── models/              # Metadatos de las entidades
+│   ├── repositories/        # Acceso a MySQL (consultas SQL)
+│   ├── services/            # Validaciones y reglas de negocio
+│   ├── controllers/         # Capa HTTP
+│   ├── middleware/          # Manejo de errores y 404
+│   ├── routes/              # Definición de endpoints
+│   ├── utils/               # Utilidades compartidas
+│   ├── index.js             # Punto de entrada del servidor
+│   └── README.md            # Documentación de la API
+├── docs/                    # Documentación adicional
+├── hotel_reservas.sql       # Esquema de la base de datos
+├── vite.config.js           # Configuración de Vite y proxy /api
 ├── package.json             # Configuración general del proyecto
 └── README.md                # Documentación del sistema
+```
+
+Arquitectura del backend por capas:
+
+```
+routes → controllers → services → repositories → models → MySQL
 ```
 
 ---
@@ -79,6 +90,29 @@ npm install
 cd ../client
 npm install
 ```
+---
+
+---
+
+## 🔌 API REST (Node.js + Express + MySQL)
+
+El backend de la API está en `backend/` y gestiona la base de datos definida en
+`hotel_reservas.sql` (usuarios, habitaciones, reservas, pagos y servicios adicionales).
+
+```bash
+# 1. Crear backend/.env a partir del ejemplo y configurar MySQL
+Copy-Item backend\.env.example backend\.env
+
+# 2. Arrancar la API (http://localhost:3001/api)
+npm run server
+
+# 3. En otra terminal, arrancar el frontend
+npm run dev
+```
+
+El frontend consume `/api/...` mediante el proxy configurado en `vite.config.js`.
+La documentación completa de endpoints está en [`backend/README.md`](backend/README.md).
+
 ---
 
 //================construccion del proyecto===================//

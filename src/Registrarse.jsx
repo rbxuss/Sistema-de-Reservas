@@ -20,14 +20,17 @@ function Registrarse() {
     if (!valid) return;
 
     try {
-      const res = await fetch("http://localhost/registro.php", {
+      const res = await fetch("/api/usuarios/registro", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
       const data = await res.json();
-      if (data.error) {
-        toast(data.error, "error");
+      if (!res.ok || data.error) {
+        const detalle = Array.isArray(data.details)
+          ? data.details.join(", ")
+          : data.error;
+        toast(detalle || "No se pudo crear la cuenta", "error");
       } else {
         toast("Cuenta creada exitosamente", "success");
         reset();

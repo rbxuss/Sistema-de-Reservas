@@ -1,8 +1,6 @@
 import Header from "./header.jsx";
 import Footer from "./Footer.jsx";
-
 import { Routes, Route } from "react-router-dom";
-
 import Inicio from "./pages/Inicio.jsx";
 import Contacto from "./pages/Contacto.jsx";
 import Habitaciones from "./pages/Habitaciones.jsx";
@@ -16,11 +14,11 @@ function Main() {
       <Header />
       <Routes>
         <Route path="/" element={<Inicio />} />
-        <Route path="/Inicio" element={<Inicio />} />
+        <Route path="/inicio" element={<Inicio />} />
         <Route path="/habitaciones" element={<Habitaciones />} />
         <Route path="/servicios" element={<Servicios />} />
-        <Route path="/Reservas" element={<Reservas />} />
-        <Route path="/Galeria" element={<Galeria />} />
+        <Route path="/reservas" element={<Reservas />} />
+        <Route path="/galeria" element={<Galeria />} />
         <Route path="/contacto" element={<Contacto />} />
       </Routes>
       <Footer />

@@ -11,9 +11,9 @@ function Header() {
   const links = [
     { to: "/Inicio", label: "Inicio" },
     { to: "/habitaciones", label: "Habitaciones" },
-    { to: "/Servicios", label: "Servicios" },
-    { to: "/Reservas", label: "Reservas" },
-    { to: "/Galeria", label: "Galería" },
+    { to: "/servicios", label: "Servicios" },
+    { to: "/reservas", label: "Reservas" },
+    { to: "/galeria", label: "Galería" },
     { to: "/contacto", label: "Contacto" },
   ];
 
@@ -55,7 +55,7 @@ function Header() {
               {dark ? "☀️" : "🌙"}
             </button>
             <Link
-              to="/Login"
+              to="/login"
               className="ml-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold text-sm rounded-lg transition-all duration-300 shadow-lg shadow-amber-500/25"
             >
               Iniciar Sesión
@@ -97,7 +97,7 @@ function Header() {
                 {dark ? "☀️ Modo claro" : "🌙 Modo oscuro"}
               </button>
               <Link
-                to="/Login"
+                to="/login"
                 onClick={() => setMenuOpen(false)}
                 className="mt-2 px-4 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold text-sm rounded-lg text-center"
               >

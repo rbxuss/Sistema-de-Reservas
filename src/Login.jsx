@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import Iniciosesion from "./iniciosesion.jsx";
-import { Routes, Route } from "react-router-dom";
 
 function Login() {
   return (
@@ -16,9 +15,7 @@ function Login() {
         </div>
       </header>
       <main className="flex-1 flex items-center justify-center p-6">
-        <Routes>
-          <Route path="/" element={<Iniciosesion />} />
-        </Routes>
+        <Iniciosesion />
       </main>
       <footer className="h-16 border-t border-white/5 flex items-center justify-center">
         <p className="text-sm text-gray-600">&copy; 2025 GranDestino.</p>
