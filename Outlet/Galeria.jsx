@@ -52,21 +52,21 @@ import SEO from "../components/SEO.jsx";
 
 function Galeria() {
   return (
-    <main className="pt-28 pb-20 px-6 min-h-screen bg-[#0a0a0a]">
+    <main id="main-content" className="gallery-page">
       <SEO title="Galería - GranDestino Hotel" />
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-amber-400 text-sm font-medium tracking-widest uppercase">Visual</span>
-          <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-white mt-3 mb-4">
+      <div className="gallery-page__container">
+        <div className="gallery-page__heading">
+          <span className="gallery-page__eyebrow">Visual</span>
+          <h1 className="gallery-page__title">
             Galería de Espacios
           </h1>
-          <p className="text-gray-400 max-w-xl mx-auto">Conoce cada rincón de GranDestino.</p>
+          <p className="gallery-page__description">Conoce cada rincón de GranDestino.</p>
         </div>
 
         {secciones.map((sec, idx) => (
-          <section key={idx} className="mb-20">
-            <div className="text-center mb-8">
-              <h3 className="text-2xl font-semibold text-white">{sec.titulo}</h3>
+          <section key={idx} className="gallery-section">
+            <div className="gallery-section__heading">
+              <h3 className="gallery-section__title">{sec.titulo}</h3>
             </div>
 
             <Swiper
@@ -79,18 +79,18 @@ function Galeria() {
                 640: { slidesPerView: 2 },
                 1024: { slidesPerView: 3 },
               }}
-              className="cursor-grab"
+              className="gallery-section__carousel"
             >
               {sec.imagenes.map((src, i) => (
                 <SwiperSlide key={i}>
-                  <div className="relative overflow-hidden rounded-2xl group h-72">
+                  <div className="gallery-card">
                     <img
                       src={src}
                       alt=""
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="gallery-card__image"
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300" />
+                    <div className="gallery-card__overlay" />
                   </div>
                 </SwiperSlide>
               ))}

@@ -1,16 +1,16 @@
 import { Routes, Route, Outlet } from "react-router-dom";
-import Header from "./header.jsx";
-import Footer from "./Footer.jsx";
-import Inicio from "./pages/Inicio.jsx";
-import Contacto from "./pages/Contacto.jsx";
-import Habitaciones from "./pages/Habitaciones.jsx";
-import Servicios from "./pages/Servicios.jsx";
-import Reservas from "./pages/Reservas.jsx";
-import Galeria from "./pages/Galeria.jsx";
+import Header from "../components/header.jsx";
+import Footer from "../components/Footer.jsx";
+import Inicio from "../Outlet/Inicio.jsx";
+import Contacto from "../Outlet/Contacto.jsx";
+import Habitaciones from "../Outlet/Habitaciones.jsx";
+import Servicios from "../Outlet/Servicios.jsx";
+import Reservas from "../Outlet/Reservas.jsx";
+import Galeria from "../Outlet/Galeria.jsx";
 import Login from "./Login.jsx";
-import AdminApp from "./AdminApp.jsx";
+import AdminApp from "../pagesAdmin/AdminApp.jsx";
 import Registrarse from "./Registrarse.jsx";
-import NotFound from "./pages/NotFound.jsx";
+import NotFound from "../Outlet/NotFound.jsx";
 
 function Layout() {
   return (

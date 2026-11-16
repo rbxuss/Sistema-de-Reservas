@@ -68,71 +68,71 @@ import SEO from "../components/SEO.jsx";
 
 function Servicios() {
   return (
-    <main className="pt-28 pb-20 px-6 min-h-screen bg-[#0a0a0a]">
+    <main id="main-content" className="services-page">
       <SEO title="Servicios - GranDestino Hotel" />
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-amber-400 text-sm font-medium tracking-widest uppercase">Premium</span>
-          <h1 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-white mt-3 mb-4">
+      <div className="services-page__container">
+        <div className="services-page__heading">
+          <span className="services-page__eyebrow">Premium</span>
+          <h1 className="services-page__title">
             Nuestros Servicios
           </h1>
-          <p className="text-gray-400 max-w-xl mx-auto">
+          <p className="services-page__description">
             Todo lo que necesitas para una estadía inolvidable.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+        <div className="services-grid">
           {servicios.map((s, i) => (
             <div
               key={i}
-              className="glass rounded-2xl overflow-hidden group hover:bg-white/[0.08] transition-all duration-300"
+              className="service-card"
             >
-              <div className="relative h-64 overflow-hidden">
+              <div className="service-card__media">
                 <img
                   src={s.imagen}
                   alt={s.nombre}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  className="service-card__image"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <div className="absolute bottom-4 left-4 text-4xl">{s.icono}</div>
+                <div className="service-card__overlay" />
+                <div className="service-card__icon">{s.icono}</div>
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-white mb-2">{s.nombre}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{s.descripcion}</p>
+              <div className="service-card__body">
+                <h3 className="service-card__title">{s.nombre}</h3>
+                <p className="service-card__description">{s.descripcion}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Eventos */}
-        <div className="text-center mb-16">
-          <span className="text-amber-400 text-sm font-medium tracking-widest uppercase">Experiencias</span>
-          <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-white mt-3 mb-4">
+        <div className="services-events__heading">
+          <span className="services-events__eyebrow">Experiencias</span>
+          <h2 className="services-events__title">
             Eventos & Experiencias
           </h2>
-          <p className="text-gray-400 max-w-xl mx-auto">
+          <p className="services-events__description">
             Disfruta de actividades diseñadas para sorprenderte.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="events-grid">
           {eventos.map((e, i) => (
             <div
               key={i}
-              className="glass rounded-2xl overflow-hidden group hover:bg-white/[0.08] transition-all duration-300 md:flex"
+              className="event-card"
             >
-              <div className="relative h-60 md:h-auto md:w-72 shrink-0 overflow-hidden">
+              <div className="event-card__media">
                 <img
                   src={e.imagen}
                   alt={e.titulo}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  className="event-card__image"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+                <div className="event-card__overlay" />
               </div>
-              <div className="p-8 flex flex-col justify-center">
-                <div className="text-4xl mb-4">{e.icono}</div>
-                <h3 className="text-xl font-bold text-white mb-2">{e.titulo}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{e.descripcion}</p>
+              <div className="event-card__body">
+                <div className="event-card__icon">{e.icono}</div>
+                <h3 className="event-card__title">{e.titulo}</h3>
+                <p className="event-card__description">{e.descripcion}</p>
               </div>
             </div>
           ))}
