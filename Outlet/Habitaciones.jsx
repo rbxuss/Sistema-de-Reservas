@@ -1,37 +1,38 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO.jsx";
+import { assetUrl } from "../components/assetUrl.js";
 
 const habitaciones = [
   {
     nombre: "Suite Presidencial", descripcionCorta: "Vista panorámica, jacuzzi privado, servicio premium",
     descripcionLarga: "Nuestra suite más exclusiva con amplios ventanales, sala de estar independiente, jacuzzi privado y acceso a servicios VIP.",
-    imagen: "src/assets/Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg", precio: "$450",
+    imagen: assetUrl("Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg"), precio: "$450",
   },
   {
     nombre: "Doble Deluxe", descripcionCorta: "Moderna, espaciosa y elegante",
     descripcionLarga: "Perfecta para parejas o amigos, con dos camas cómodas, decoración moderna y excelente iluminación natural.",
-    imagen: "src/assets/habitacion-estandar-twin.jpg", precio: "$280",
+    imagen: assetUrl("habitacion-estandar-twin.jpg"), precio: "$280",
   },
   {
     nombre: "Familiar", descripcionCorta: "Amplia y cómoda para toda la familia",
     descripcionLarga: "Equipada con camas múltiples, zona de juegos, minibar y espacio compartido.",
-    imagen: "src/assets/NH_Coimbra_Dona_Inês_Room_Standard_River_View_General.jpg", precio: "$350",
+    imagen: assetUrl("NH_Coimbra_Dona_Inês_Room_Standard_River_View_General.jpg"), precio: "$350",
   },
   {
     nombre: "Ejecutiva", descripcionCorta: "Ideal para viajeros de negocios",
     descripcionLarga: "Escritorio, buena iluminación, Wi-Fi de alta velocidad y acceso a salas de reuniones.",
-    imagen: "src/assets/habitacionaejecutiva.jpg", precio: "$320",
+    imagen: assetUrl("habitacionaejecutiva.jpg"), precio: "$320",
   },
   {
     nombre: "Vista al Mar", descripcionCorta: "Relájate con una vista impresionante",
     descripcionLarga: "Balcón privado, cama king, aire acondicionado y desayuno frente al mar.",
-    imagen: "src/assets/HabitaciónconVistaalMar.jpg", precio: "$390",
+    imagen: assetUrl("HabitaciónconVistaalMar.jpg"), precio: "$390",
   },
   {
     nombre: "Eco Friendly", descripcionCorta: "Sostenible y confortable",
     descripcionLarga: "Materiales ecológicos, energía solar y productos biodegradables.",
-    imagen: "src/assets/HabitaciónEcoFriendly.avif", precio: "$260",
+    imagen: assetUrl("HabitaciónEcoFriendly.avif"), precio: "$260",
   },
 ];
 

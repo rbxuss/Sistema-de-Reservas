@@ -3,6 +3,7 @@ import { Autoplay } from "swiper/modules";
 import { Link } from "react-router-dom";
 import AnimatedSection from "../components/AnimatedSection.jsx";
 import SEO from "../components/SEO.jsx";
+import { assetUrl } from "../components/assetUrl.js";
 
 import "swiper/css";
 import "swiper/css/autoplay";
@@ -51,9 +52,9 @@ function Inicio() {
           autoplay={{ delay: 4000, disableOnInteraction: false }}
         >
           {[
-            "src/assets/fernando-alvarez-rodriguez-M7GddPqJowg-unsplash.jpg",
-            "src/assets/anshuman-debashis-G-yzDWHe2ic-unsplash.jpg",
-            "src/assets/hung-li-1HbWj9BDbjE-unsplash.jpg",
+            assetUrl("fernando-alvarez-rodriguez-M7GddPqJowg-unsplash.jpg"),
+            assetUrl("anshuman-debashis-G-yzDWHe2ic-unsplash.jpg"),
+            assetUrl("hung-li-1HbWj9BDbjE-unsplash.jpg"),
           ].map((src, i) => (
             <SwiperSlide key={i}>
               <div className="home-hero__slide">
@@ -80,19 +81,19 @@ function Inicio() {
           <div className="home-room-grid">
             {[
               {
-                img: "src/assets/Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg",
+                img: assetUrl("Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg"),
                 title: "Suite Presidencial",
                 desc: "Vista panorámica, jacuzzi privado, servicio premium",
                 accent: "room-card__accent--gold",
               },
               {
-                img: "src/assets/habitacion-estandar-twin.jpg",
+                img: assetUrl("habitacion-estandar-twin.jpg"),
                 title: "Doble Deluxe",
                 desc: "Espaciosa, diseño moderno y elegante",
                 accent: "room-card__accent--silver",
               },
               {
-                img: "src/assets/NH_Coimbra_Dona_Inês_Room_Standard_River_View_General.jpg",
+                img: assetUrl("NH_Coimbra_Dona_Inês_Room_Standard_River_View_General.jpg"),
                 title: "Familiar",
                 desc: "Perfecta para familias, con zonas de entretenimiento",
                 accent: "room-card__accent--gold",
@@ -166,14 +167,14 @@ function Inicio() {
           </div>
           <div className="home-gallery-grid">
             {[
-              "src/assets/habitacion-estandar-twin.jpg",
-              "src/assets/spa.jpg",
-              "src/assets/Piscina_iluminada-1024x538.webp",
-              "src/assets/restaurante.jpg",
-              "src/assets/zonacomun.webp",
-              "src/assets/areadeentrenimiento.jpg",
-              "src/assets/exterior.jpg",
-              "src/assets/Eventos.jpg",
+              assetUrl("habitacion-estandar-twin.jpg"),
+              assetUrl("spa.jpg"),
+              assetUrl("Piscina_iluminada-1024x538.webp"),
+              assetUrl("restaurante.jpg"),
+              assetUrl("zonacomun.webp"),
+              assetUrl("areadeentrenimiento.jpg"),
+              assetUrl("exterior.jpg"),
+              assetUrl("Eventos.jpg"),
             ].map((src, i) => (
               <div
                 key={i}

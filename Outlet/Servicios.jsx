@@ -1,37 +1,39 @@
+import { assetUrl } from "../components/assetUrl.js";
+
 const servicios = [
   {
     icono: "💆",
-    imagen: "src/assets/spa.jpg",
+    imagen: assetUrl("spa.jpg"),
     nombre: "Spa de lujo",
     descripcion: "Masajes terapéuticos, faciales rejuvenecedores, sauna, jacuzzi y zonas de descanso.",
   },
   {
     icono: "🍽️",
-    imagen: "src/assets/restaurante.jpg",
+    imagen: assetUrl("restaurante.jpg"),
     nombre: "Restaurante gourmet",
     descripcion: "Platos internacionales con ingredientes frescos y atención personalizada.",
   },
   {
     icono: "🏊",
-    imagen: "src/assets/Piscina_iluminada-1024x538.webp",
+    imagen: assetUrl("Piscina_iluminada-1024x538.webp"),
     nombre: "Piscina con bar",
     descripcion: "Cocteles, snacks y música en nuestra piscina al aire libre.",
   },
   {
     icono: "🏋️",
-    imagen: "src/assets/gimnasio.jpg",
+    imagen: assetUrl("gimnasio.jpg"),
     nombre: "Gimnasio",
     descripcion: "Zona de cardio, fuerza, clases dirigidas las 24 horas.",
   },
   {
     icono: "🚗",
-    imagen: "src/assets/transporte.jpg",
+    imagen: assetUrl("transporte.jpg"),
     nombre: "Transporte",
     descripcion: "Traslado privado y seguro al aeropuerto, disponible 24/7.",
   },
   {
     icono: "🐶",
-    imagen: "src/assets/petfriendly.jpg",
+    imagen: assetUrl("petfriendly.jpg"),
     nombre: "Pet friendly",
     descripcion: "Espacios adaptados y áreas verdes para tu mascota.",
   },
@@ -40,25 +42,25 @@ const servicios = [
 const eventos = [
   {
     icono: "🎉",
-    imagen: "src/assets/EventosCorporativo.jpg",
+    imagen: assetUrl("EventosCorporativo.jpg"),
     titulo: "Eventos Corporativos",
     descripcion: "Salones equipados con tecnología audiovisual y coffee breaks.",
   },
   {
     icono: "💍",
-    imagen: "src/assets/BodasyCelebraciones.jpg",
+    imagen: assetUrl("BodasyCelebraciones.jpg"),
     titulo: "Bodas y Celebraciones",
     descripcion: "Organizamos tu día especial con catering y decoración total.",
   },
   {
     icono: "🎶",
-    imagen: "src/assets/NochesTemáticas.webp",
+    imagen: assetUrl("NochesTemáticas.webp"),
     titulo: "Noches Temáticas",
     descripcion: "Cenas con música en vivo, degustaciones y ambientaciones únicas.",
   },
   {
     icono: "🧘",
-    imagen: "src/assets/yoga.jpg",
+    imagen: assetUrl("yoga.jpg"),
     titulo: "Experiencias Wellness",
     descripcion: "Yoga al amanecer, meditación guiada y rituales de relajación.",
   },

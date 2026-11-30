@@ -1,5 +1,6 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import { assetUrl } from "../components/assetUrl.js";
 import "swiper/css";
 import "swiper/css/autoplay";
 
@@ -7,43 +8,43 @@ const secciones = [
   {
     titulo: "Habitaciones",
     imagenes: [
-      "src/assets/Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg",
-      "src/assets/habitacion-estandar-twin.jpg",
-      "src/assets/HabitaciónconVistaalMar.jpg",
-      "src/assets/HabitaciónEcoFriendly.avif",
+      assetUrl("Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg"),
+      assetUrl("habitacion-estandar-twin.jpg"),
+      assetUrl("HabitaciónconVistaalMar.jpg"),
+      assetUrl("HabitaciónEcoFriendly.avif"),
     ],
   },
   {
     titulo: "Áreas Comunes",
     imagenes: [
-      "src/assets/zonacomun.webp",
-      "src/assets/gimnasio.jpg",
-      "src/assets/spa.jpg",
-      "src/assets/restaurante.jpg",
+      assetUrl("zonacomun.webp"),
+      assetUrl("gimnasio.jpg"),
+      assetUrl("spa.jpg"),
+      assetUrl("restaurante.jpg"),
     ],
   },
   {
     titulo: "Eventos",
     imagenes: [
-      "src/assets/Eventos.jpg",
-      "src/assets/BodasyCelebraciones.jpg",
-      "src/assets/NochesTemáticas.webp",
+      assetUrl("Eventos.jpg"),
+      assetUrl("BodasyCelebraciones.jpg"),
+      assetUrl("NochesTemáticas.webp"),
     ],
   },
   {
     titulo: "Gastronomía",
     imagenes: [
-      "src/assets/restaurante.jpg",
-      "src/assets/NochesTemáticas.webp",
-      "src/assets/spa.jpg",
+      assetUrl("restaurante.jpg"),
+      assetUrl("NochesTemáticas.webp"),
+      assetUrl("spa.jpg"),
     ],
   },
   {
     titulo: "Exteriores",
     imagenes: [
-      "src/assets/exterior.jpg",
-      "src/assets/Piscina_iluminada-1024x538.webp",
-      "src/assets/areadeentrenimiento.jpg",
+      assetUrl("exterior.jpg"),
+      assetUrl("Piscina_iluminada-1024x538.webp"),
+      assetUrl("areadeentrenimiento.jpg"),
     ],
   },
 ];
