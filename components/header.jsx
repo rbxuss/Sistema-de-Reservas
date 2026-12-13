@@ -17,9 +17,6 @@ function Header() {
     { to: "/contacto", label: "Contacto" },
   ];
 
-  const isActive = (path) =>
-    location.pathname === path || (path === "/" && location.pathname === "/inicio");
-
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
   };

@@ -3,24 +3,24 @@ import { FaFacebookF, FaInstagram, FaWhatsapp, FaTwitter, FaTripadvisor, FaMapMa
 
 function Footer() {
   return (
-    <footer className="position-relative border-top subtle-border background-color-0a0a0a">
-      <div className="position-absolute position-inset-0 background-gradient-b gradient-start-transparent gradient-middle-amber-500-0-02 gradient-end-transparent pointer-interaction-disabled" />
-      <div className="position-relative content-width-7xl margin-inline-auto padding-inline-6 padding-block-20 layout-grid grid-columns-1 on-medium-screen-grid-columns-2 on-wide-screen-grid-columns-4 layout-gap-12">
-        <div>
-          <div className="layout-flex align-items-center layout-gap-3 margin-bottom-5">
-            <div className="width-9 height-9 corner-radius-lg background-gradient-br gradient-start-amber-400 gradient-end-amber-600 layout-flex align-items-center content-center text-color-black font-weight-bold font-size-lg box-shadow-lg box-shadow-amber-500-20">
+    <footer className="pie">
+      <div className="brillo-pie" aria-hidden="true" />
+      <div className="contenido-pie">
+        <div className="marca-pie">
+          <div className="fila-marca">
+            <div className="logo-pie">
               G
             </div>
-            <span className="font-display font-size-xl font-weight-bold letter-spacing-wide">GranDestino</span>
+            <span className="nombre-marca">GranDestino</span>
           </div>
-          <p className="font-size-sm text-subtle line-height-relaxed">
+          <p className="descripcion-pie">
             Hotel de lujo con la mejor experiencia en hospedaje, gastronomía y bienestar.
           </p>
         </div>
 
-        <div>
-          <h4 className="text-color-white font-weight-semibold margin-bottom-5 font-size-sm text-uppercase letter-spacing-widest">Enlaces</h4>
-          <ul className="vertical-stack-gap-3 font-size-sm">
+        <div className="columna-pie">
+          <h4 className="titulo-pie">Enlaces</h4>
+          <ul className="lista-pie">
             {[
               { to: "/", label: "Inicio" },
               { to: "/habitaciones", label: "Habitaciones" },
@@ -30,7 +30,7 @@ function Footer() {
               { to: "/contacto", label: "Contacto" },
             ].map(({ to, label }) => (
               <li key={to}>
-                <Link to={to} className="text-subtle on-hover-text-accent-400 motion-transition-colors motion-duration-200">
+                <Link to={to} className="enlace-pie">
                   {label}
                 </Link>
               </li>
@@ -38,31 +38,31 @@ function Footer() {
           </ul>
         </div>
 
-        <div>
-          <h4 className="text-color-white font-weight-semibold margin-bottom-5 font-size-sm text-uppercase letter-spacing-widest">Contacto</h4>
-          <ul className="vertical-stack-gap-3 font-size-sm text-subtle">
-            <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5"><FaMapMarkerAlt aria-hidden="true" /></span>
+        <div className="columna-pie">
+          <h4 className="titulo-pie">Contacto</h4>
+          <ul className="lista-pie contacto-pie">
+            <li className="fila-contacto">
+              <span className="icono-contacto"><FaMapMarkerAlt aria-hidden="true" /></span>
               <span>Cra. 10 #25-50, Bogotá</span>
             </li>
-            <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5"><FaPhoneAlt aria-hidden="true" /></span>
-              <a href="tel:+573001234567" className="on-hover-text-accent-400 motion-transition-colors">+57 300 123 4567</a>
+            <li className="fila-contacto">
+              <span className="icono-contacto"><FaPhoneAlt aria-hidden="true" /></span>
+              <a className="enlace-pie" href="tel:+573001234567">+57 300 123 4567</a>
             </li>
-            <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5"><FaEnvelope aria-hidden="true" /></span>
-              <a href="mailto:reservas@grandestino.com" className="on-hover-text-accent-400 motion-transition-colors">reservas@grandestino.com</a>
+            <li className="fila-contacto">
+              <span className="icono-contacto"><FaEnvelope aria-hidden="true" /></span>
+              <a className="enlace-pie" href="mailto:reservas@grandestino.com">reservas@grandestino.com</a>
             </li>
-            <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5"><FaClock aria-hidden="true" /></span>
+            <li className="fila-contacto">
+              <span className="icono-contacto"><FaClock aria-hidden="true" /></span>
               <span>Atención 24/7</span>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h4 className="text-color-white font-weight-semibold margin-bottom-5 font-size-sm text-uppercase letter-spacing-widest">Redes</h4>
-          <div className="layout-flex layout-gap-3 margin-bottom-6">
+        <div className="columna-pie">
+          <h4 className="titulo-pie">Redes</h4>
+          <div className="redes-pie">
             {[
               { icon: FaFacebookF, label: "Facebook", network: "facebook" },
               { icon: FaInstagram, label: "Instagram", network: "instagram" },
@@ -74,23 +74,24 @@ function Footer() {
                 key={label}
                 href="#"
                 aria-label={label}
-                className={`social-link social-link--${network}`}
+                className="enlace-red"
+                data-network={network}
               >
-                <Icon className="font-size-sm" aria-hidden="true" />
+                <Icon aria-hidden="true" />
               </a>
             ))}
           </div>
-          <p className="font-size-xs text-subtle">Suscríbete para recibir ofertas exclusivas.</p>
+          <p className="descripcion-pie suscripcion-pie">Suscríbete para recibir ofertas exclusivas.</p>
         </div>
       </div>
 
-      <div className="position-relative border-top subtle-border">
-        <div className="content-width-7xl margin-inline-auto padding-inline-6 padding-block-6 layout-flex layout-column on-medium-screen-layout-row align-items-center distribute-between font-size-xs text-subtle">
+      <div className="inferior-pie">
+        <div className="contenido-inferior">
           <p>© 2025 GranDestino Hotel.</p>
-          <div className="layout-flex layout-gap-6 margin-top-2 on-medium-screen-margin-top-0">
-            <a href="#" className="on-hover-text-accent-400 motion-transition-colors">Términos</a>
-            <a href="#" className="on-hover-text-accent-400 motion-transition-colors">Privacidad</a>
-            <a href="#" className="on-hover-text-accent-400 motion-transition-colors">Cookies</a>
+          <div className="enlaces-inferiores">
+            <a className="enlace-pie" href="#">Términos</a>
+            <a className="enlace-pie" href="#">Privacidad</a>
+            <a className="enlace-pie" href="#">Cookies</a>
           </div>
         </div>
       </div>

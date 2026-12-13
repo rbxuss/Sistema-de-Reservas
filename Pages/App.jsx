@@ -6,8 +6,8 @@ import { ToastProvider } from "../components/Toast.jsx";
 import User from "./User.jsx";
 import "../style.css";
 import "../style/header.css";
+import "../style/footer.css";
 import "../style/sesion.css";
-
 import "../accessibility.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
