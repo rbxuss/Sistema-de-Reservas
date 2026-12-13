@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap');
 
-*{
+* {
     text-decoration: none;
     border: none;
     box-sizing: border-box;
@@ -8,21 +8,22 @@
     margin: 0;
 }
 
-.Header{
+.Header {
     position: relative;
     z-index: 10;
     min-height: 76px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     padding: 12px clamp(16px, 4vw, 48px);
-    border-bottom: 1px solid rgba(246, 196, 83,  0.18);
+    border-bottom: 1px solid rgba(246, 196, 83, 0.18);
     background: linear-gradient(110deg, #111827, #171923 55%, #10131d);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-.Header-icon{
+.Header-icon {
     display: flex;
     align-items: center;
     flex-shrink: 0;
@@ -35,7 +36,7 @@
     white-space: nowrap;
 }
 
-.Header-icon span{
+.Header-icon span {
     color: #f6c453;
     font-family: "Mea Culpa", cursive;
     font-size: 2.5rem;
@@ -44,14 +45,14 @@
     text-shadow: 0 0 16px rgba(246, 196, 83, 0.25);
 }
 
-.navbar{
+.navbar {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: clamp(2px, 0.6vw, 10px);
 }
 
-.navbar a{
+.navbar a {
     position: relative;
     padding: 10px 12px;
     border-radius: 9px;
@@ -61,19 +62,19 @@
     transition: color 180ms ease, background-color 180ms ease;
 }
 
-.navbar a:hover{
+.navbar a:hover {
     color: #f6c453;
     background-color: rgba(255, 255, 255, 0.06);
 }
 
-.Header-actions{
+.Header-actions {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
 }
 
-.Header-actions > a{
+.Header-actions>a {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -90,38 +91,18 @@
     transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
-.Header-actions > a:hover{
+.Header-actions>a:hover {
     filter: brightness(1.06);
     transform: translateY(-2px);
     box-shadow: 0 7px 20px rgba(246, 196, 83, 0.25);
 }
 
-.Header a:focus-visible{
+.Header a:focus-visible {
     outline: 2px solid #ffdb82;
     outline-offset: 3px;
 }
 
-@media (max-width: 760px){
-    .Header{
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 10px 16px;
-    }
-
-    .navbar{
-        order: 3;
-        width: 100%;
-        justify-content: flex-start;
-        overflow-x: auto;
-        scrollbar-width: thin;
-    }
-
-    .navbar a{
-        flex: 0 0 auto;
-    }
-}
-
-.star-toggle{
+.star-toggle {
     width: 44px;
     height: 44px;
     min-width: 44px;
@@ -140,14 +121,14 @@
     transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.star-toggle svg{
+.star-toggle svg {
     width: 18px;
     height: 18px;
     filter: drop-shadow(0 0 6px rgba(246, 196, 83, 0.45));
     transition: transform 220ms ease;
 }
 
-.star-toggle:hover{
+.star-toggle:hover {
     color: #20180a;
     background: linear-gradient(145deg, #ffdb82, #e9a928);
     border-color: #ffdb82;
@@ -155,25 +136,25 @@
     transform: translateY(-2px);
 }
 
-.star-toggle:hover svg{
+.star-toggle:hover svg {
     transform: rotate(18deg) scale(1.08);
 }
 
-.star-toggle:active{
+.star-toggle:active {
     transform: translateY(0) scale(0.96);
 }
 
-.star-toggle:focus-visible{
+.star-toggle:focus-visible {
     outline: 2px solid #ffdb82;
     outline-offset: 3px;
 }
 
-.menu-hamb{
+.menu-hamb {
     width: 44px;
     height: 44px;
     min-width: 44px;
     min-height: 44px;
-    display: inline-flex;
+    display: none;
     align-items: center;
     justify-content: center;
     flex: 0 0 44px;
@@ -189,18 +170,55 @@
     transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.menu-hamb:hover{
+.menu-hamb:hover {
     border-color: rgba(255, 190, 190, 0.75);
     background: linear-gradient(145deg, #e34a4a, #a81c1c);
     box-shadow: 0 0 0 4px rgba(188, 20, 20, 0.16), 0 7px 20px rgba(150, 15, 15, 0.3);
     transform: translateY(-2px);
 }
 
-.menu-hamb:active{
+.menu-hamb:active {
     transform: translateY(0) scale(0.96);
 }
 
-.menu-hamb:focus-visible{
+.menu-hamb:focus-visible {
     outline: 2px solid #ffbaba;
     outline-offset: 3px;
+}
+
+
+.nav-links {
+    display: none;
+    position: fixed;
+    top: 76px;
+    background-color: #111827;
+    flex-direction: column;
+    gap: 0.3rem;
+    right: 0;
+    padding: 1rem;
+    border-radius: 0 0 0 12px;
+}
+
+.nav-links a {
+    color: white;
+    font-size: 0.9rem;
+}
+
+
+@media (max-width: 1060px) {
+    .Header {
+        gap: 12px;
+        padding: 10px 16px;
+    }
+
+    .navbar {
+        display: none;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+    .menu-hamb {
+        display: inline-flex;
+    }
 }
