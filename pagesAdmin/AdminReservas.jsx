@@ -30,7 +30,7 @@ const AdminReservas = () => {
         />
       </div>
 
-      <div className="background-color-111 border-width-default subtle-border corner-radius-2xl content-clipped">
+      <div className="admin-table-wrap background-color-111 border-width-default subtle-border corner-radius-2xl content-clipped">
         <table className="width-full font-size-sm">
           <caption className="visually-hidden">Reservas registradas</caption>
           <thead>

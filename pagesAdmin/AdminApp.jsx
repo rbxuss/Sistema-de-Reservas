@@ -58,9 +58,9 @@ function AdminApp() {
 
       <main id="main-content" className="layout-grow padding-8 vertical-scroll">
         <Routes>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/usuarios" element={<AdminUsuarios />} />
-          <Route path="/admin/reservas" element={<AdminReservas />} />
+          <Route index element={<AdminDashboard />} />
+          <Route path="usuarios" element={<AdminUsuarios />} />
+          <Route path="reservas" element={<AdminReservas />} />
         </Routes>
       </main>
     </div>

@@ -1,0 +1,146 @@
+#main-content.padding-6 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+#main-content.padding-6 > div:not([class]) {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border: 1px solid #333;
+  border-radius: 16px;
+  background-color: #18181855;
+  color: #f5f5f5;
+}
+
+#main-content.padding-6 > div:not([class]) > div:first-child {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+#main-content.padding-6 > div:not([class]) > div:first-child > div:first-child {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  background-color: #f6c453;
+  color: #20180a;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 56px;
+}
+
+#main-content.padding-6 > div:not([class]) h2 {
+  margin: 0 0 8px;
+  color: white;
+  font-size: 28px;
+}
+
+#main-content.padding-6 > div:not([class]) > div:first-child p,
+#main-content.padding-6 > div:not([class]) > p:last-child {
+  color: #b8b8b8;
+}
+
+#main-content.padding-6 > div:not([class]) > form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#main-content.padding-6 > div:not([class]) form label {
+  color: #e5e5e5;
+  font-size: 14px;
+}
+
+#login-email,
+#login-password {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background-color: #222;
+  color: white;
+}
+
+#login-email:focus,
+#login-password:focus {
+  border-color: #f6c453;
+  outline: 2px solid #f6c453;
+}
+
+#login-email[aria-invalid="true"],
+#login-password[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+#login-email-error,
+#login-password-error {
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+#main-content.padding-6 > div:not([class]) form > div:nth-of-type(3) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#main-content.padding-6 > div:not([class]) form > div:nth-of-type(3) label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#main-content.padding-6 > div:not([class]) input[type="checkbox"] {
+  accent-color: #f6c453;
+}
+
+#main-content.padding-6 > div:not([class]) a {
+  color: #f6c453;
+}
+
+#main-content.padding-6 > div:not([class]) form button {
+  padding: 12px;
+  border: 1px solid #f6c453;
+  border-radius: 8px;
+  background-color: #f6c453;
+  color: #20180a;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#main-content.padding-6 > div:not([class]) form button:hover {
+  background-color: #ffdb82;
+}
+
+#main-content.padding-6 > div:not([class]) form button[type="button"] {
+  border-color: #444;
+  background-color: #222;
+  color: white;
+}
+
+#main-content.padding-6 > div:not([class]) form button[type="button"]:hover {
+  background-color: #303030;
+}
+
+#main-content.padding-6 > div:not([class]) form button svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+#main-content.padding-6 > div:not([class]) > p:last-child {
+  margin-top: 24px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  #main-content.padding-6 > div:not([class]) {
+    padding: 24px 18px;
+  }
+}

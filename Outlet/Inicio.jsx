@@ -30,7 +30,7 @@ function Inicio() {
             </p>
             <div className="home-hero__actions">
               <Link
-                to="/Reservas"
+                to="/reservas"
                 className="button button--primary"
               >
                 Reserva Ahora
@@ -241,7 +241,7 @@ function Inicio() {
               Reserva ahora y vive la mejor experiencia de hospedaje.
             </p>
             <Link
-              to="/Reservas"
+              to="/reservas"
               className="button button--primary"
             >
               Comienza Ahora

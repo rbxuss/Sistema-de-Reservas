@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaFacebookF, FaInstagram, FaWhatsapp, FaTwitter, FaTripadvisor } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaWhatsapp, FaTwitter, FaTripadvisor, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock } from "react-icons/fa";
 
 function Footer() {
   return (
@@ -22,11 +22,11 @@ function Footer() {
           <h4 className="text-color-white font-weight-semibold margin-bottom-5 font-size-sm text-uppercase letter-spacing-widest">Enlaces</h4>
           <ul className="vertical-stack-gap-3 font-size-sm">
             {[
-              { to: "/Inicio", label: "Inicio" },
+              { to: "/", label: "Inicio" },
               { to: "/habitaciones", label: "Habitaciones" },
-              { to: "/Servicios", label: "Servicios" },
-              { to: "/Reservas", label: "Reservas" },
-              { to: "/Galeria", label: "Galería" },
+              { to: "/servicios", label: "Servicios" },
+              { to: "/reservas", label: "Reservas" },
+              { to: "/galeria", label: "Galería" },
               { to: "/contacto", label: "Contacto" },
             ].map(({ to, label }) => (
               <li key={to}>
@@ -42,20 +42,20 @@ function Footer() {
           <h4 className="text-color-white font-weight-semibold margin-bottom-5 font-size-sm text-uppercase letter-spacing-widest">Contacto</h4>
           <ul className="vertical-stack-gap-3 font-size-sm text-subtle">
             <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5">📍</span>
-              Cra. 10 #25-50, Bogotá
+              <span className="text-accent-400 margin-top-0-5"><FaMapMarkerAlt aria-hidden="true" /></span>
+              <span>Cra. 10 #25-50, Bogotá</span>
             </li>
             <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5">📞</span>
-              <a href="tel:+573001234567">+57 300 123 4567</a>
+              <span className="text-accent-400 margin-top-0-5"><FaPhoneAlt aria-hidden="true" /></span>
+              <a href="tel:+573001234567" className="on-hover-text-accent-400 motion-transition-colors">+57 300 123 4567</a>
             </li>
             <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5">✉️</span>
-              <a href="mailto:reservas@grandestino.com">reservas@grandestino.com</a>
+              <span className="text-accent-400 margin-top-0-5"><FaEnvelope aria-hidden="true" /></span>
+              <a href="mailto:reservas@grandestino.com" className="on-hover-text-accent-400 motion-transition-colors">reservas@grandestino.com</a>
             </li>
             <li className="layout-flex align-items-start layout-gap-2">
-              <span className="text-accent-400 margin-top-0-5">🕒</span>
-              24/7
+              <span className="text-accent-400 margin-top-0-5"><FaClock aria-hidden="true" /></span>
+              <span>Atención 24/7</span>
             </li>
           </ul>
         </div>

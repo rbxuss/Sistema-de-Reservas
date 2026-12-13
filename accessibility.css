@@ -44,12 +44,6 @@ iframe:focus-visible {
   outline-offset: 3px;
 }
 
-button,
-input,
-select {
-  min-height: 2.75rem;
-}
-
 button {
   cursor: pointer;
 }
