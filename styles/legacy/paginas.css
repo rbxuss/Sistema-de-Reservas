@@ -1,0 +1,1149 @@
+/* Public pages */
+.m-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .8rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s, border-color .2s, color .2s, transform .2s;
+}
+
+.m-boton:hover {
+    transform: translateY(-2px);
+}
+
+.m-boton-principal {
+    background: linear-gradient(110deg, #fbbf24, #d97706);
+    color: #111;
+}
+
+.m-boton-principal:hover {
+    background: linear-gradient(110deg, #fcd34d, #f59e0b);
+}
+
+.m-boton-secundario {
+    border-color: rgba(255, 255, 255, .25);
+    background: rgba(15, 15, 15, .55);
+    color: #fff;
+}
+
+.m-boton-secundario:hover {
+    border-color: #fbbf24;
+    background: rgba(255, 255, 255, .08);
+}
+
+.m-portada {
+    position: relative;
+    display: flex;
+    min-height: min(52rem, 100svh);
+    align-items: center;
+    overflow: hidden;
+    background: #111;
+}
+
+.m-portada-carrusel,
+.m-portada-diapositiva,
+.m-portada-diapositiva > div {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.m-portada-carrusel {
+    z-index: 0;
+}
+
+.m-portada-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.m-portada-capa {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .84), rgba(0, 0, 0, .42) 58%, rgba(0, 0, 0, .28)),
+        linear-gradient(0deg, rgba(0, 0, 0, .48), transparent 55%);
+}
+
+.m-portada-interior {
+    position: relative;
+    z-index: 1;
+    width: min(80rem, 100%);
+    margin-inline: auto;
+    padding: 9rem 1.5rem 5rem;
+    pointer-events: none;
+}
+
+.m-portada-contenido {
+    max-width: 46rem;
+    pointer-events: auto;
+}
+
+.m-portada-subtitulo,
+.m-seccion-inicio-antetitulo,
+.m-pagina-contacto-subtitulo,
+.m-pagina-galeria-subtitulo,
+.m-pagina-habitaciones-subtitulo,
+.m-pagina-servicios-subtitulo,
+.m-pagina-servicios-eventos-subtitulo,
+.m-pagina-reserva-subtitulo {
+    display: inline-block;
+    margin-bottom: .75rem;
+    color: #fbbf24;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.m-portada-titulo {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.m-portada-titulo-acento {
+    color: #fbbf24;
+}
+
+.m-portada-descripcion {
+    max-width: 38rem;
+    margin: 1.5rem 0 2rem;
+    color: #dedede;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.7;
+}
+
+.m-portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+}
+
+.m-divisor-seccion {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, .55), transparent);
+}
+
+.m-habitaciones-inicio,
+.m-servicios-inicio,
+.m-galeria-inicio,
+.m-testimonios-inicio,
+.m-llamado-inicio {
+    position: relative;
+    padding: 6rem 1.5rem;
+}
+
+.m-habitaciones-inicio,
+.m-galeria-inicio {
+    background: #0a0a0a;
+}
+
+.m-seccion-inicio-contenedor,
+.m-testimonios-inicio-contenedor {
+    position: relative;
+    z-index: 1;
+    width: min(80rem, 100%);
+    margin-inline: auto;
+}
+
+.m-seccion-inicio-encabezado {
+    max-width: 44rem;
+    margin: 0 auto 2.75rem;
+    text-align: center;
+}
+
+.m-seccion-inicio-titulo,
+.m-pagina-contacto-titulo,
+.m-pagina-galeria-titulo,
+.m-pagina-habitaciones-titulo,
+.m-pagina-servicios-titulo,
+.m-pagina-servicios-eventos-titulo,
+.m-pagina-reserva-titulo {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+}
+
+.m-seccion-inicio-descripcion,
+.m-pagina-contacto-descripcion,
+.m-pagina-galeria-descripcion,
+.m-pagina-habitaciones-descripcion,
+.m-pagina-servicios-descripcion,
+.m-pagina-servicios-eventos-descripcion,
+.m-pagina-reserva-descripcion {
+    margin: .85rem 0 0;
+    color: #b8b8b8;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.m-habitaciones-inicio-rejilla,
+.m-servicios-inicio-rejilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.m-tarjeta-habitacion-inicio,
+.m-tarjeta-servicio-inicio,
+.m-tarjeta-servicio,
+.m-tarjeta-evento,
+.m-tarjeta-habitacion {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 1rem;
+    background: #111;
+    color: inherit;
+}
+
+.m-tarjeta-habitacion-inicio {
+    position: relative;
+    min-height: 25rem;
+    text-decoration: none;
+}
+
+.m-tarjeta-habitacion-inicio-imagen,
+.m-tarjeta-habitacion-inicio-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.m-tarjeta-habitacion-inicio-imagen,
+.m-elemento-galeria-inicio-imagen,
+.m-tarjeta-galeria-imagen,
+.m-tarjeta-habitacion-imagen,
+.m-tarjeta-servicio-imagen,
+.m-tarjeta-evento-imagen {
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.m-tarjeta-habitacion-inicio:hover .m-tarjeta-habitacion-inicio-imagen,
+.m-elemento-galeria-inicio:hover .m-elemento-galeria-inicio-imagen,
+.m-tarjeta-galeria:hover .m-tarjeta-galeria-imagen,
+.m-tarjeta-habitacion:hover .m-tarjeta-habitacion-imagen,
+.m-tarjeta-servicio:hover .m-tarjeta-servicio-imagen,
+.m-tarjeta-evento:hover .m-tarjeta-evento-imagen {
+    transform: scale(1.05);
+}
+
+.m-tarjeta-habitacion-inicio-capa {
+    background: linear-gradient(0deg, rgba(0, 0, 0, .92), rgba(0, 0, 0, .08) 78%);
+}
+
+.m-tarjeta-habitacion-inicio-contenido {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.5rem;
+}
+
+.m-tarjeta-habitacion-inicio-titulo,
+.m-tarjeta-servicio-inicio-titulo,
+.m-seccion-galeria-titulo,
+.m-tarjeta-servicio-titulo,
+.m-tarjeta-evento-titulo {
+    margin: 0 0 .6rem;
+    font-size: 1.25rem;
+}
+
+.m-tarjeta-habitacion-inicio-descripcion,
+.m-tarjeta-servicio-inicio-descripcion,
+.m-tarjeta-servicio-descripcion,
+.m-tarjeta-evento-descripcion {
+    margin: 0;
+    color: #c4c4c4;
+    line-height: 1.65;
+}
+
+.m-tarjeta-habitacion-inicio-enlace {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+.m-servicios-inicio {
+    background: #111;
+}
+
+.m-servicios-inicio-fondo,
+.m-testimonios-inicio-fondo,
+.m-llamado-inicio-fondo {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0, rgba(217, 119, 6, .13), transparent 65%);
+    pointer-events: none;
+}
+
+.m-tarjeta-servicio-inicio {
+    padding: 1.5rem;
+    background: rgba(20, 20, 20, .84);
+}
+
+.m-tarjeta-servicio-inicio-icono {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    place-items: center;
+    border-radius: .75rem;
+    background: rgba(251, 191, 36, .12);
+    font-size: 1.5rem;
+}
+
+.m-galeria-inicio-rejilla {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .9rem;
+}
+
+.m-elemento-galeria-inicio,
+.m-tarjeta-galeria {
+    position: relative;
+    min-height: 13rem;
+    overflow: hidden;
+    border-radius: .75rem;
+    background: #171717;
+}
+
+.m-elemento-galeria-inicio-imagen,
+.m-elemento-galeria-inicio-capa,
+.m-tarjeta-galeria-imagen,
+.m-tarjeta-galeria-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.m-elemento-galeria-inicio-capa,
+.m-tarjeta-galeria-capa {
+    background: linear-gradient(0deg, rgba(0, 0, 0, .45), transparent 60%);
+}
+
+.m-testimonios-inicio {
+    overflow: hidden;
+    background: #111;
+}
+
+.m-testimonios-inicio-carrusel {
+    max-width: 52rem;
+    margin-inline: auto;
+    overflow: hidden;
+}
+
+.m-testimonio-inicio {
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 1rem;
+    background: rgba(10, 10, 10, .78);
+    text-align: center;
+}
+
+.m-testimonio-inicio-comillas {
+    display: block;
+    color: #fbbf24;
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    line-height: .8;
+}
+
+.m-testimonio-inicio-cita {
+    margin: 1rem auto 1.5rem;
+    color: #e5e5e5;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.m-testimonio-inicio-separador {
+    width: 3rem;
+    height: 2px;
+    margin: 0 auto 1rem;
+    background: #fbbf24;
+}
+
+.m-testimonio-inicio-autor {
+    margin: 0;
+    font-weight: 700;
+}
+
+.m-testimonio-inicio-ubicacion {
+    margin: .3rem 0 0;
+    color: #a3a3a3;
+    font-size: .9rem;
+}
+
+.m-llamado-inicio {
+    overflow: hidden;
+    background: #17130b;
+    text-align: center;
+}
+
+.m-llamado-inicio-fondo {
+    background: radial-gradient(ellipse at center, rgba(217, 119, 6, .2), transparent 70%);
+}
+
+.m-llamado-inicio-contenido {
+    position: relative;
+    z-index: 1;
+    max-width: 50rem;
+    margin-inline: auto;
+}
+
+.m-llamado-inicio-titulo {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.m-llamado-inicio-descripcion {
+    margin: 1rem 0 1.75rem;
+    color: #d4d4d4;
+    line-height: 1.7;
+}
+
+.m-pagina-contacto,
+.m-pagina-galeria,
+.m-pagina-habitaciones,
+.m-pagina-servicios,
+.m-pagina-reserva {
+    min-height: calc(100vh - 5rem);
+    padding: 8rem 1.5rem 5rem;
+}
+
+.m-pagina-contacto-contenedor,
+.m-pagina-galeria-contenedor,
+.m-pagina-habitaciones-contenedor,
+.m-pagina-servicios-contenedor,
+.m-pagina-reserva-contenedor {
+    width: min(80rem, 100%);
+    margin-inline: auto;
+}
+
+.m-pagina-contacto-encabezado,
+.m-pagina-galeria-encabezado,
+.m-pagina-habitaciones-encabezado,
+.m-pagina-servicios-encabezado,
+.m-pagina-reserva-encabezado {
+    max-width: 46rem;
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+
+.m-pagina-contacto-disposicion {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+}
+
+.m-tarjeta-contacto,
+.m-tarjeta-formulario-contacto,
+.m-formulario-reserva {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 1rem;
+    background: #111;
+}
+
+.m-tarjeta-contacto-titulo,
+.m-tarjeta-formulario-contacto-titulo {
+    margin: 0 0 1.5rem;
+    font-size: 1.35rem;
+}
+
+.m-tarjeta-contacto-elemento {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin: 1rem 0;
+    color: #d4d4d4;
+}
+
+.m-tarjeta-contacto-icono {
+    width: 1.5rem;
+    color: #fbbf24;
+    text-align: center;
+}
+
+.m-tarjeta-contacto-seccion-redes {
+    margin-top: 1.75rem;
+}
+
+.m-tarjeta-contacto-titulo-redes {
+    margin: 0 0 .75rem;
+    color: #d4d4d4;
+}
+
+.m-tarjeta-contacto-enlace-redes-sociales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.m-tarjeta-contacto-icono-redes {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.m-enlace-social {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    color: #d4d4d4;
+    text-decoration: none;
+    transition: background-color .2s, color .2s, transform .2s;
+}
+
+.m-enlace-social:hover {
+    transform: translateY(-2px);
+    border-color: #fbbf24;
+    background: #fbbf24;
+    color: #111;
+}
+
+.m-tarjeta-contacto-mapa {
+    width: 100%;
+    min-height: 15rem;
+    margin-top: 1.75rem;
+    border: 0;
+    border-radius: .75rem;
+}
+
+.m-formulario-contacto,
+.m-formulario-reserva {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.m-formulario-contacto-etiqueta,
+.m-formulario-reserva-etiqueta {
+    display: block;
+    margin-bottom: .45rem;
+    color: #e5e5e5;
+    font-size: .92rem;
+    font-weight: 500;
+}
+
+.m-formulario-contacto-input,
+.m-formulario-contacto-textarea,
+.m-formulario-reserva .m-campo-formulario,
+.m-formulario-reserva-select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: .75rem .85rem;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: .5rem;
+    background: #0a0a0a;
+    color: #f5f5f5;
+    font: inherit;
+}
+
+.m-formulario-contacto-textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.m-formulario-contacto-input:focus,
+.m-formulario-contacto-textarea:focus,
+.m-formulario-reserva .m-campo-formulario:focus,
+.m-formulario-reserva-select:focus {
+    border-color: #fbbf24;
+    outline: 2px solid rgba(251, 191, 36, .2);
+}
+
+.m-formulario-contacto-exito {
+    margin: 0;
+    color: #86efac;
+}
+
+.m-formulario-contacto-enviar {
+    justify-self: start;
+}
+
+.m-seccion-galeria {
+    margin-top: 3rem;
+}
+
+.m-seccion-galeria-encabezado {
+    margin-bottom: 1rem;
+}
+
+.m-seccion-galeria-titulo {
+    color: #f5f5f5;
+}
+
+.m-seccion-galeria-carrusel {
+    overflow: hidden;
+}
+
+.m-tarjeta-galeria {
+    min-height: 18rem;
+    border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.m-rejilla-habitaciones,
+.m-rejilla-servicios,
+.m-rejilla-eventos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.m-tarjeta-habitacion-marco,
+.m-tarjeta-servicio-marco,
+.m-tarjeta-evento-marco {
+    position: relative;
+    height: 14rem;
+    overflow: hidden;
+    background: #1a1a1a;
+}
+
+.m-tarjeta-habitacion-imagen,
+.m-tarjeta-servicio-marco,
+.m-tarjeta-evento-marco {
+    width: 100%;
+    height: 100%;
+}
+
+.m-tarjeta-habitacion-capa,
+.m-tarjeta-servicio-capa,
+.m-tarjeta-evento-capa {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0, 0, 0, .5), transparent 65%);
+    pointer-events: none;
+}
+
+.m-tarjeta-habitacion-precio {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: .45rem .7rem;
+    border-radius: .4rem;
+    background: rgba(0, 0, 0, .75);
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+.m-tarjeta-habitacion-unidad-precio,
+.m-dialogo-habitacion-unidad-precio {
+    color: #c4c4c4;
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+.m-tarjeta-habitacion-cuerpo,
+.m-tarjeta-servicio-cuerpo,
+.m-tarjeta-evento-cuerpo {
+    padding: 1.25rem;
+}
+
+.m-tarjeta-habitacion-titulo {
+    margin: 0 0 .5rem;
+    font-size: 1.2rem;
+}
+
+.m-tarjeta-habitacion-descripcion {
+    margin: 0 0 1rem;
+    color: #b8b8b8;
+    line-height: 1.6;
+}
+
+.m-tarjeta-habitacion-detalles {
+    margin-top: .25rem;
+}
+
+.m-dialogo-habitacion-fondo {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    overflow-y: auto;
+    padding: 1.25rem;
+    place-items: center;
+    background: rgba(0, 0, 0, .78);
+    backdrop-filter: blur(6px);
+}
+
+.m-dialogo-habitacion {
+    position: relative;
+    width: min(36rem, 100%);
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 1rem;
+    background: #151515;
+}
+
+.m-dialogo-habitacion-cerrar {
+    position: absolute;
+    z-index: 1;
+    top: .75rem;
+    right: .75rem;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .7);
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.m-dialogo-habitacion-imagen {
+    width: 100%;
+    max-height: 18rem;
+    border-radius: .65rem;
+    object-fit: cover;
+}
+
+.m-dialogo-habitacion-titulo {
+    margin: 1.25rem 0 .5rem;
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+.m-dialogo-habitacion-descripcion {
+    color: #c4c4c4;
+    line-height: 1.7;
+}
+
+.m-dialogo-habitacion-precio {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.m-dialogo-habitacion-reservar {
+    width: 100%;
+}
+
+.m-pagina-servicios-eventos-encabezado {
+    max-width: 44rem;
+    margin: 5rem auto 2rem;
+    text-align: center;
+}
+
+.m-tarjeta-servicio-imagen,
+.m-tarjeta-evento-imagen {
+    height: 13rem;
+}
+
+.m-tarjeta-servicio-icono,
+.m-tarjeta-evento-icono {
+    margin-bottom: .65rem;
+    color: #fbbf24;
+    font-size: 1.5rem;
+}
+
+.m-formulario-reserva {
+    width: min(52rem, 100%);
+    margin-inline: auto;
+}
+
+.m-formulario-reserva-obligatorio {
+    color: #f87171;
+}
+
+.m-formulario-reserva-error {
+    margin: .45rem 0 0;
+    color: #fca5a5;
+    font-size: .88rem;
+}
+
+.m-formulario-reserva-opcion {
+    background: #111;
+    color: #f5f5f5;
+}
+
+.m-formulario-reserva-fila-contacto,
+.m-formulario-reserva-fila-fechas,
+.m-formulario-reserva-fila-habitacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.m-formulario-reserva-enviar {
+    width: 100%;
+    margin-top: .25rem;
+}
+
+.m-pagina-no-encontrada {
+    display: grid;
+    min-height: 75vh;
+    padding: 7rem 1.5rem 4rem;
+    place-items: center;
+    text-align: center;
+}
+
+.m-pagina-no-encontrada-contenido {
+    max-width: 40rem;
+}
+
+.m-pagina-no-encontrada-codigo {
+    color: #fbbf24;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(5rem, 15vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.m-pagina-no-encontrada-titulo {
+    margin: 1rem 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.m-pagina-no-encontrada-descripcion {
+    margin: 0 0 1.5rem;
+    color: #b8b8b8;
+    line-height: 1.7;
+}
+
+.m-pagina-no-encontrada-enlace {
+    margin-top: .25rem;
+}
+
+@media (max-width: 64rem) {
+    .m-habitaciones-inicio-rejilla,
+    .m-rejilla-habitaciones,
+    .m-rejilla-servicios,
+    .m-rejilla-eventos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .m-galeria-inicio-rejilla {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 48rem) {
+    .m-portada {
+        min-height: 42rem;
+    }
+
+    .m-portada-interior {
+        padding: 8rem 1.25rem 4rem;
+    }
+
+    .m-habitaciones-inicio,
+    .m-servicios-inicio,
+    .m-galeria-inicio,
+    .m-testimonios-inicio,
+    .m-llamado-inicio {
+        padding: 4.5rem 1.25rem;
+    }
+
+    .m-habitaciones-inicio-rejilla,
+    .m-servicios-inicio-rejilla,
+    .m-rejilla-habitaciones,
+    .m-rejilla-servicios,
+    .m-rejilla-eventos,
+    .m-pagina-contacto-disposicion {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .m-galeria-inicio-rejilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .m-elemento-galeria-inicio {
+        min-height: 10rem;
+    }
+
+    .m-pagina-contacto,
+    .m-pagina-galeria,
+    .m-pagina-habitaciones,
+    .m-pagina-servicios,
+    .m-pagina-reserva {
+        padding: 7rem 1.25rem 3.5rem;
+    }
+
+    .m-formulario-reserva-fila-contacto,
+    .m-formulario-reserva-fila-fechas,
+    .m-formulario-reserva-fila-habitacion {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* ========================================
+   Admin Panel
+======================================== */
+.m-menu-administracion-enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.m-menu-administracion-enlace:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.is-menu-administracion-enlace-activo {
+  color: #fbbf24;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.04));
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+.m-menu-administracion-enlace svg {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.m-estado-reserva {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+}
+
+.is-estado-reserva-confirmada {
+  color: #4ade80;
+  background-color: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.is-estado-reserva-pendiente {
+  color: #fbbf24;
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.is-estado-reserva-cancelada {
+  color: #f87171;
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.is-estado-reserva-finalizada {
+  color: #94a3b8;
+  background-color: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.m-estadistica-panel-porcentaje {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 64rem) {
+  .l-alto-minimo-pantalla.l-disposicion-flexible.theme-color-fondo-0a0a0a {
+    flex-direction: column;
+  }
+
+  .l-alto-minimo-pantalla.l-disposicion-flexible.theme-color-fondo-0a0a0a > aside {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .l-alto-minimo-pantalla.l-disposicion-flexible.theme-color-fondo-0a0a0a > aside nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .l-alto-minimo-pantalla.l-disposicion-flexible.theme-color-fondo-0a0a0a > aside nav .m-menu-administracion-enlace {
+    width: auto;
+  }
+
+  .l-alto-minimo-pantalla.l-disposicion-flexible.theme-color-fondo-0a0a0a > main {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .m-tabla-administracion {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ========================================
+   Global polish / shared components
+======================================== */
+.m-enlace-saltar {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 1000;
+}
+.m-enlace-saltar:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #fbbf24;
+  color: #111;
+  font-weight: 700;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.m-navegacion-sitio-enlace {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.m-navegacion-sitio-enlace:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.is-navegacion-sitio-enlace-activo {
+  color: #fbbf24;
+  background-color: rgba(251, 191, 36, 0.08);
+}
+.is-navegacion-sitio-enlace-activo::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #fbbf24;
+}
+
+.m-navegacion-sitio-enlace-movil {
+  display: block;
+  padding: 0.8rem 1rem;
+  border-radius: 0.75rem;
+  color: #d4d4d8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.m-navegacion-sitio-enlace-movil:hover,
+.is-navegacion-sitio-enlace-movil-activo {
+  color: #fbbf24;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.m-navegacion-sitio-linea-icono {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #f5f5f5;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.is-navegacion-sitio-linea-icono-primera-abierta {
+  transform: translateY(8px) rotate(45deg);
+}
+.is-navegacion-sitio-linea-icono-centro-abierto {
+  opacity: 0;
+}
+.is-navegacion-sitio-linea-icono-ultima-abierta {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.m-campo-formulario {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f5f5;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.m-campo-formulario::placeholder {
+  color: #71717a;
+}
+.m-campo-formulario:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.m-campo-formulario:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+}
+.is-campo-formulario-invalido {
+  border-color: rgba(248, 113, 113, 0.7);
+}
+.m-campo-formulario-fecha {
+  color-scheme: dark;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.m-tarjeta-habitacion-inicio,
+.m-tarjeta-servicio-inicio,
+.m-tarjeta-habitacion,
+.m-tarjeta-servicio,
+.m-tarjeta-evento,
+.m-tarjeta-galeria {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.m-tarjeta-habitacion-inicio:hover,
+.m-tarjeta-habitacion:hover,
+.m-tarjeta-servicio:hover,
+.m-tarjeta-evento:hover,
+.m-tarjeta-galeria:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  border-color: rgba(251, 191, 36, 0.2);
+}
+.m-tarjeta-servicio-inicio:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  border-color: rgba(251, 191, 36, 0.18);
+}

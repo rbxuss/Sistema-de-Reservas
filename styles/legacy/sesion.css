@@ -1,11 +1,11 @@
-#main-content.padding-6 {
+#main-content.u-relleno-6 {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 1;
 }
 
-#main-content.padding-6 > div:not([class]) {
+#main-content.u-relleno-6 > div:not([class]) {
   width: 100%;
   max-width: 460px;
   padding: 32px;
@@ -15,12 +15,12 @@
   color: #f5f5f5;
 }
 
-#main-content.padding-6 > div:not([class]) > div:first-child {
+#main-content.u-relleno-6 > div:not([class]) > div:first-child {
   margin-bottom: 24px;
   text-align: center;
 }
 
-#main-content.padding-6 > div:not([class]) > div:first-child > div:first-child {
+#main-content.u-relleno-6 > div:not([class]) > div:first-child > div:first-child {
   width: 56px;
   height: 56px;
   margin: 0 auto 16px;
@@ -32,24 +32,24 @@
   line-height: 56px;
 }
 
-#main-content.padding-6 > div:not([class]) h2 {
+#main-content.u-relleno-6 > div:not([class]) h2 {
   margin: 0 0 8px;
   color: white;
   font-size: 28px;
 }
 
-#main-content.padding-6 > div:not([class]) > div:first-child p,
-#main-content.padding-6 > div:not([class]) > p:last-child {
+#main-content.u-relleno-6 > div:not([class]) > div:first-child p,
+#main-content.u-relleno-6 > div:not([class]) > p:last-child {
   color: #b8b8b8;
 }
 
-#main-content.padding-6 > div:not([class]) > form {
+#main-content.u-relleno-6 > div:not([class]) > form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-#main-content.padding-6 > div:not([class]) form label {
+#main-content.u-relleno-6 > div:not([class]) form label {
   color: #e5e5e5;
   font-size: 14px;
 }
@@ -82,28 +82,28 @@
   font-size: 13px;
 }
 
-#main-content.padding-6 > div:not([class]) form > div:nth-of-type(3) {
+#main-content.u-relleno-6 > div:not([class]) form > div:nth-of-type(3) {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-#main-content.padding-6 > div:not([class]) form > div:nth-of-type(3) label {
+#main-content.u-relleno-6 > div:not([class]) form > div:nth-of-type(3) label {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-#main-content.padding-6 > div:not([class]) input[type="checkbox"] {
+#main-content.u-relleno-6 > div:not([class]) input[type="checkbox"] {
   accent-color: #f6c453;
 }
 
-#main-content.padding-6 > div:not([class]) a {
+#main-content.u-relleno-6 > div:not([class]) a {
   color: #f6c453;
 }
 
-#main-content.padding-6 > div:not([class]) form button {
+#main-content.u-relleno-6 > div:not([class]) form button {
   padding: 12px;
   border: 1px solid #f6c453;
   border-radius: 8px;
@@ -114,33 +114,33 @@
   cursor: pointer;
 }
 
-#main-content.padding-6 > div:not([class]) form button:hover {
+#main-content.u-relleno-6 > div:not([class]) form button:hover {
   background-color: #ffdb82;
 }
 
-#main-content.padding-6 > div:not([class]) form button[type="button"] {
+#main-content.u-relleno-6 > div:not([class]) form button[type="button"] {
   border-color: #444;
   background-color: #222;
   color: white;
 }
 
-#main-content.padding-6 > div:not([class]) form button[type="button"]:hover {
+#main-content.u-relleno-6 > div:not([class]) form button[type="button"]:hover {
   background-color: #303030;
 }
 
-#main-content.padding-6 > div:not([class]) form button svg {
+#main-content.u-relleno-6 > div:not([class]) form button svg {
   width: 20px;
   height: 20px;
   vertical-align: middle;
 }
 
-#main-content.padding-6 > div:not([class]) > p:last-child {
+#main-content.u-relleno-6 > div:not([class]) > p:last-child {
   margin-top: 24px;
   text-align: center;
 }
 
 @media (max-width: 480px) {
-  #main-content.padding-6 > div:not([class]) {
+  #main-content.u-relleno-6 > div:not([class]) {
     padding: 24px 18px;
   }
 }

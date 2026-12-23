@@ -6,38 +6,39 @@ import {
 import AdminDashboard from "./AdminDashboard.jsx";
 import AdminUsuarios from "./AdminUsuarios.jsx";
 import AdminReservas from "./AdminReservas.jsx";
+import "../styles/modules/sesiones/administracion/panel-administracion.css";
 
 const menuItems = [
-  { path: "/admin", icon: <FaTachometerAlt />, label: "Dashboard" },
-  { path: "/admin/usuarios", icon: <FaUsers />, label: "Usuarios" },
-  { path: "/admin/reservas", icon: <FaCalendarCheck />, label: "Reservas" },
+  { path: "/admin", icon: <FaTachometerAlt className="panel-administracion-icono-enlace" />, label: "Dashboard" },
+  { path: "/admin/usuarios", icon: <FaUsers className="panel-administracion-icono-enlace" />, label: "Usuarios" },
+  { path: "/admin/reservas", icon: <FaCalendarCheck className="panel-administracion-icono-enlace" />, label: "Reservas" },
 ];
 
 function AdminApp() {
   const location = useLocation();
 
   return (
-    <div className="minimum-height-screen layout-flex background-color-0a0a0a">
-      <a className="skip-link" href="#main-content">Saltar al contenido principal</a>
-      <aside className="width-64 background-color-111 border-right subtle-border layout-flex layout-column">
-        <div className="padding-6 border-bottom subtle-border">
-          <Link to="/" className="layout-flex align-items-center layout-gap-3">
-            <div className="width-9 height-9 corner-radius-lg background-gradient-br gradient-start-amber-400 gradient-end-amber-600 layout-flex align-items-center content-center text-color-black font-weight-bold font-size-lg">
+    <div className="panel-administracion">
+      <a className="l-enlace-saltar" href="#main-content">Saltar al contenido principal</a>
+      <aside className="panel-administracion-barra">
+        <div className="panel-administracion-cabecera">
+          <Link to="/" className="panel-administracion-identidad">
+            <div className="panel-administracion-logotipo">
               G
             </div>
-            <div>
-              <span className="font-display font-size-lg font-weight-bold text-color-white layout-block line-height-tight">GranDestino</span>
-              <span className="font-size-xs text-subtle">Administración</span>
+            <div className="panel-administracion-identidad-contenido">
+              <span className="panel-administracion-identidad-texto">GranDestino</span>
+              <span className="panel-administracion-identidad-subtitulo">Administración</span>
             </div>
           </Link>
         </div>
 
-        <nav className="layout-grow padding-4 vertical-stack-gap-1" aria-label="Administración">
+        <nav className="panel-administracion-menu" aria-label="Administración">
           {menuItems.map(({ path, icon, label }) => (
             <Link
               key={path}
               to={path}
-              className={`admin-navigation__link ${location.pathname === path ? "is-active" : ""}`}
+              className={`panel-administracion-enlace ${location.pathname === path ? "is-activo" : ""}`}
             >
               {icon}
               {label}
@@ -45,18 +46,18 @@ function AdminApp() {
           ))}
         </nav>
 
-        <div className="padding-4 border-top subtle-border">
+        <div className="panel-administracion-pie">
           <Link
             to="/"
-            className="layout-flex align-items-center layout-gap-3 padding-inline-4 padding-block-3 corner-radius-xl font-size-sm font-weight-medium text-subtle on-hover-text-color-white on-hover-background-color-white-5 motion-transition-all"
+            className="panel-administracion-enlace-volver"
           >
-            <FaSignOutAlt />
+            <FaSignOutAlt className="panel-administracion-icono-volver" />
             Volver al sitio
           </Link>
         </div>
       </aside>
 
-      <main id="main-content" className="layout-grow padding-8 vertical-scroll">
+      <main id="main-content" className="panel-administracion-contenido">
         <Routes>
           <Route index element={<AdminDashboard />} />
           <Route path="usuarios" element={<AdminUsuarios />} />

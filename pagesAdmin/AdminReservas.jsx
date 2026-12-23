@@ -1,4 +1,5 @@
 import { FaSearch, FaCheck, FaTimes } from "react-icons/fa";
+import "../styles/modules/sesiones/administracion/tabla-reservas.css";
 
 const reservasMock = [
   { id: 1, huesped: "Juan Pérez", habitacion: "Suite Presidencial", entrada: "2025-06-10", salida: "2025-06-14", estado: "Confirmada" },
@@ -11,55 +12,55 @@ import SEO from "../components/SEO.jsx";
 
 const AdminReservas = () => {
   return (
-    <div>
+    <div className="reservas-administracion">
       <SEO title="Reservas - GranDestino Admin" />
-      <div className="layout-flex align-items-center distribute-between margin-bottom-6">
-        <div>
-          <h1 className="font-display font-size-2xl font-weight-bold text-color-white">Reservas</h1>
-          <p className="text-subtle font-size-sm margin-top-1">{reservasMock.length} registradas</p>
+      <div className="reservas-encabezado">
+        <div className="reservas-encabezado-texto">
+          <h1 className="reservas-titulo">Reservas</h1>
+          <p className="reservas-resumen">{reservasMock.length} registradas</p>
         </div>
       </div>
 
-      <div className="position-relative margin-bottom-6">
-        <FaSearch className="position-absolute position-left-4 position-top-1-2 move-up-1-2 text-subtle" />
+      <div className="reservas-buscador">
+        <FaSearch className="reservas-icono-busqueda" aria-hidden="true" />
         <input
           type="text"
           aria-label="Buscar reservas"
           placeholder="Buscar reservas..."
-          className="width-full padding-left-10 padding-right-4 padding-block-3 background-color-111 border-width-default subtle-border corner-radius-xl on-focus-presentation-ring-2 on-focus-presentation-ring-amber-500 focus-outline-none font-size-sm text-color-white placeholder-text-subtle motion-transition-all"
+          className="reservas-campo-busqueda"
         />
       </div>
 
-      <div className="admin-table-wrap background-color-111 border-width-default subtle-border corner-radius-2xl content-clipped">
-        <table className="width-full font-size-sm">
-          <caption className="visually-hidden">Reservas registradas</caption>
-          <thead>
-            <tr className="border-bottom subtle-border background-color-black-20">
-              <th scope="col" className="text-align-left padding-4 font-weight-semibold text-muted">ID</th>
-              <th scope="col" className="text-align-left padding-4 font-weight-semibold text-muted">Huésped</th>
-              <th scope="col" className="text-align-left padding-4 font-weight-semibold text-muted">Habitación</th>
-              <th scope="col" className="text-align-left padding-4 font-weight-semibold text-muted">Entrada</th>
-              <th scope="col" className="text-align-left padding-4 font-weight-semibold text-muted">Salida</th>
-              <th scope="col" className="text-align-left padding-4 font-weight-semibold text-muted">Estado</th>
-              <th scope="col" className="text-align-right padding-4 font-weight-semibold text-muted">Acción</th>
+      <div className="reservas-tabla">
+        <table className="reservas-tabla-datos">
+          <caption className="reservas-tabla-titulo-accesible l-oculto-visualmente">Reservas registradas</caption>
+          <thead className="reservas-tabla-cabecera">
+            <tr className="reservas-fila-encabezado">
+              <th scope="col" className="reservas-columna-tabla">ID</th>
+              <th scope="col" className="reservas-columna-tabla">Huésped</th>
+              <th scope="col" className="reservas-columna-tabla">Habitación</th>
+              <th scope="col" className="reservas-columna-tabla">Entrada</th>
+              <th scope="col" className="reservas-columna-tabla">Salida</th>
+              <th scope="col" className="reservas-columna-tabla">Estado</th>
+              <th scope="col" className="reservas-columna-accion">Acción</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="reservas-tabla-cuerpo">
             {reservasMock.map((r) => (
-              <tr key={r.id} className="border-bottom subtle-border on-hover-background-color-white-0-02 motion-transition-colors">
-                <td className="padding-4 text-subtle">#{r.id}</td>
-                <td className="padding-4 font-weight-medium text-color-white">{r.huesped}</td>
-                <td className="padding-4 text-muted">{r.habitacion}</td>
-                <td className="padding-4 text-muted">{r.entrada}</td>
-                <td className="padding-4 text-muted">{r.salida}</td>
-                <td className="padding-4">
-                  <span className={`reservation-status reservation-status--${r.estado.toLowerCase()}`}>
+              <tr key={r.id} className="reservas-fila">
+                <td className="reservas-celda-id">#{r.id}</td>
+                <td className="reservas-celda-huesped">{r.huesped}</td>
+                <td className="reservas-celda-texto">{r.habitacion}</td>
+                <td className="reservas-celda-texto">{r.entrada}</td>
+                <td className="reservas-celda-texto">{r.salida}</td>
+                <td className="reservas-celda-estado">
+                  <span className={`reservas-estado is-${r.estado.toLowerCase()}`}>
                     {r.estado}
                   </span>
                 </td>
-                <td className="padding-4 text-align-right inline-stack-gap-2">
-                  <button className="text-success-400 on-hover-text-success-300" aria-label={`Confirmar reserva ${r.id}`}><FaCheck aria-hidden="true" /></button>
-                  <button className="text-danger-400 on-hover-text-danger-300" aria-label={`Cancelar reserva ${r.id}`}><FaTimes aria-hidden="true" /></button>
+                <td className="reservas-acciones">
+                  <button className="reservas-boton-confirmar" aria-label={`Confirmar reserva ${r.id}`}><FaCheck className="reservas-icono-confirmar" aria-hidden="true" /></button>
+                  <button className="reservas-boton-cancelar" aria-label={`Cancelar reserva ${r.id}`}><FaTimes className="reservas-icono-cancelar" aria-hidden="true" /></button>
                 </td>
               </tr>
             ))}

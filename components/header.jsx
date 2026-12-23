@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { FaMoon, FaSun } from "react-icons/fa";
 import { useTheme } from "../components/ThemeContext.jsx";
+import "../styles/modules/cabecera-sitio.css";
 
 function Header() {
   const location = useLocation();
@@ -22,35 +23,35 @@ function Header() {
   };
 
   return (
-    <header className="Header">
-          <Link className="Header-icon" to="/">
-            <div>
-              <span>G</span>ranDestino
+    <header className="cabecera-sitio">
+          <Link className="cabecera-sitio-marca" to="/">
+            <div className="cabecera-sitio-nombre">
+              <span className="cabecera-sitio-inicial">G</span>ranDestino
             </div>
           </Link>
 
-          <nav className="navbar">
+          <nav className="cabecera-sitio-navegacion">
             {links.map(({ to, label }) => (
-              <Link key={to} to={to}>
+              <Link key={to} to={to} className="cabecera-sitio-enlace">
                 {label}
               </Link>
             ))}
           </nav>
 
-          <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
+          <ul className={`cabecera-sitio-navegacion-movil ${menuOpen ? "is-abierta" : ""}`}>
             {links.map(({ to, label }) => (
-              <Link key={to} to={to}>
+              <Link key={to} to={to} className="cabecera-sitio-enlace-movil">
                 {label}
               </Link>
             ))}
           </ul>
 
-          <div className="Header-actions">
-            <button className="star-toggle" onClick={toggle}>
-              <FaSun/>
+          <div className="cabecera-sitio-acciones">
+            <button className="cabecera-sitio-boton-tema" onClick={toggle}>
+              <FaSun className="cabecera-sitio-icono-tema" />
             </button>
-            <Link to="/login"> Iniciar sesión </Link>
-            <button className="menu-hamb" onClick={toggleMenu} aria-label="Abrir menú">
+            <Link className="cabecera-sitio-enlace-inicio-sesion" to="/login"> Iniciar sesión </Link>
+            <button className="cabecera-sitio-boton-menu" onClick={toggleMenu} aria-label="Abrir menú">
               {menuOpen ? '✕' : '☰'}
             </button>
           </div>

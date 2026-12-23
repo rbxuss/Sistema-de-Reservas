@@ -1,0 +1,51 @@
+.rejilla-servicios,
+.rejilla-eventos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pagina-servicios-eventos-encabezado {
+  max-width: 44rem;
+  margin: 5rem auto 2rem;
+  text-align: center;
+}
+
+.tarjeta-servicio-imagen,
+.tarjeta-evento-imagen {
+  height: 13rem;
+}
+
+.tarjeta-servicio-icono,
+.tarjeta-evento-icono {
+  margin-bottom: 0.65rem;
+  color: var(--tema-publico-acento);
+  font-size: 1.5rem;
+}
+
+.tarjeta-servicio-titulo,
+.tarjeta-evento-titulo {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.tarjeta-servicio-descripcion,
+.tarjeta-evento-descripcion {
+  margin: 0;
+  color: var(--tema-publico-texto-terciario);
+  line-height: 1.65;
+}
+
+@media (max-width: 64rem) {
+  .rejilla-servicios,
+  .rejilla-eventos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .rejilla-servicios,
+  .rejilla-eventos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,197 @@
+.registro-cuenta {
+  --tema-vidrio-fondo: var(--tema-borde-esqueleto);
+  --tema-vidrio-borde: rgba(255, 255, 255, 0.08);
+  --tema-vidrio-fondo-oscuro: rgba(0, 0, 0, 0.6);
+  --tema-vidrio-borde-oscuro: rgba(255, 255, 255, 0.06);
+  --tema-vidrio-desenfoque: blur(20px);
+  --tema-registro-logo-sombra: 0 10px 15px -3px #f99c0033, 0 4px 6px -4px #f99c0033;
+  --tema-registro-boton-sombra: 0 10px 15px -3px #f99c0040, 0 4px 6px -4px #f99c0040;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--tema-fondo-aplicacion);
+}
+
+.registro-cuenta-cabecera {
+  border: 1px solid var(--tema-vidrio-borde-oscuro);
+  background: var(--tema-vidrio-fondo-oscuro);
+  -webkit-backdrop-filter: var(--tema-vidrio-desenfoque);
+  backdrop-filter: var(--tema-vidrio-desenfoque);
+}
+
+.registro-cuenta-cabecera-contenedor {
+  display: flex;
+  height: 5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: calc(0.25rem * 6);
+}
+
+.registro-cuenta-identidad {
+  display: flex;
+  align-items: center;
+  gap: calc(0.25rem * 3);
+}
+
+.registro-cuenta-logotipo {
+  display: flex;
+  width: calc(0.25rem * 9);
+  height: calc(0.25rem * 9);
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background-image: linear-gradient(to bottom right in oklab, --tema-acento-claro, --tema-acento-oscuro);
+  color: var(--tema-negro);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.registro-cuenta-nombre {
+  color: var(--tema-blanco);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.registro-cuenta-principal {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: calc(0.25rem * 6);
+}
+
+.registro-cuenta-panel {
+  width: 100%;
+  max-width: 28rem;
+  padding: calc(0.25rem * 8);
+  border: 1px solid var(--tema-vidrio-borde);
+  border-radius: 1rem;
+  background: var(--tema-vidrio-fondo);
+  color: var(--tema-texto-aplicacion);
+  -webkit-backdrop-filter: var(--tema-vidrio-desenfoque);
+  backdrop-filter: var(--tema-vidrio-desenfoque);
+}
+
+.registro-cuenta-encabezado {
+  margin-bottom: calc(0.25rem * 8);
+  text-align: center;
+}
+
+.registro-cuenta-simbolo {
+  display: flex;
+  width: calc(0.25rem * 16);
+  height: calc(0.25rem * 16);
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto calc(0.25rem * 5);
+  border-radius: 1rem;
+  background-image: linear-gradient(to bottom right in oklab, --tema-acento-claro, --tema-acento-oscuro);
+  box-shadow: var(--tema-registro-logo-sombra);
+  color: var(--tema-negro);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.registro-cuenta-titulo {
+  color: var(--tema-blanco);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.registro-cuenta-descripcion {
+  margin-top: calc(0.25rem * 2);
+  color: var(--tema-texto-atenuado);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+}
+
+.registro-cuenta-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.25rem * 4);
+}
+
+.registro-cuenta-cuadricula-nombres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(0.25rem * 3);
+}
+
+.registro-cuenta-etiqueta {
+  display: block;
+  margin-bottom: calc(0.25rem * 1);
+  color: var(--tema-texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+}
+
+.registro-cuenta-error {
+  margin-top: calc(0.25rem * 1);
+  color: var(--tema-error);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+}
+
+.registro-cuenta-boton {
+  width: 100%;
+  margin-top: calc(0.25rem * 2);
+  padding-block: calc(0.25rem * 3);
+  border: 0;
+  border-radius: 0.75rem;
+  background-image: linear-gradient(to right in oklab, --tema-acento, --tema-acento-oscuro);
+  box-shadow: var(--tema-registro-boton-sombra);
+  color: var(--tema-negro);
+  font-weight: 700;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.registro-cuenta-boton:hover {
+  background-image: linear-gradient(to right in oklab, --tema-acento-claro, --tema-acento);
+}
+
+.registro-cuenta-enlace-inicio {
+  margin-top: calc(0.25rem * 6);
+  color: var(--tema-texto-atenuado);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  text-align: center;
+}
+
+.registro-cuenta-enlace {
+  color: var(--tema-acento-claro);
+  font-weight: 600;
+}
+
+.registro-cuenta-enlace:hover {
+  color: var(--tema-acento-claro);
+}
+
+.registro-cuenta-pie {
+  display: flex;
+  height: 4rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.registro-cuenta-pie-texto {
+  color: var(--tema-texto-atenuado);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+}
+
+@media (min-width: 48rem) {
+  .registro-cuenta-panel {
+    padding: calc(0.25rem * 10);
+  }
+}
+
+@media (min-width: 64rem) {
+  .registro-cuenta-cabecera-contenedor {
+    padding-inline: calc(0.25rem * 12);
+  }
+}

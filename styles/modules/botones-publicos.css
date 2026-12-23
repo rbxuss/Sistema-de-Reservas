@@ -1,0 +1,59 @@
+.boton-principal,
+.boton-secundario,
+.contacto-boton-enviar,
+.reserva-boton-enviar,
+.habitacion-boton-detalles,
+.habitacion-boton-reservar,
+.no-encontrada-enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.boton-principal:hover,
+.boton-secundario:hover,
+.contacto-boton-enviar:hover,
+.reserva-boton-enviar:hover,
+.habitacion-boton-detalles:hover,
+.habitacion-boton-reservar:hover,
+.no-encontrada-enlace:hover {
+  transform: translateY(-2px);
+}
+
+.boton-principal,
+.contacto-boton-enviar,
+.reserva-boton-enviar,
+.habitacion-boton-reservar,
+.no-encontrada-enlace {
+  background: var(--tema-publico-boton-principal);
+  color: var(--tema-publico-texto-oscuro);
+}
+
+.boton-principal:hover,
+.contacto-boton-enviar:hover,
+.reserva-boton-enviar:hover,
+.habitacion-boton-reservar:hover,
+.no-encontrada-enlace:hover {
+  background: var(--tema-publico-boton-principal-hover);
+}
+
+.boton-secundario,
+.habitacion-boton-detalles {
+  border-color: var(--tema-publico-borde-boton);
+  background: var(--tema-publico-fondo-boton-secundario);
+  color: var(--tema-publico-texto-blanco);
+}
+
+.boton-secundario:hover,
+.habitacion-boton-detalles:hover {
+  border-color: var(--tema-publico-acento);
+  background: var(--tema-publico-fondo-campo-hover);
+}

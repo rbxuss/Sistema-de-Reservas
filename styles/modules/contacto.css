@@ -1,0 +1,140 @@
+.pagina-contacto-disposicion {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+}
+
+.tarjeta-contacto,
+.tarjeta-formulario-contacto {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--tema-publico-borde);
+  border-radius: 1rem;
+  background: var(--tema-publico-fondo);
+}
+
+.tarjeta-contacto-titulo,
+.tarjeta-formulario-contacto-titulo {
+  margin: 0 0 1.5rem;
+  font-size: 1.35rem;
+}
+
+.tarjeta-contacto-elemento {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1rem 0;
+  color: var(--tema-publico-texto-hero);
+}
+
+.tarjeta-contacto-icono {
+  width: 1.5rem;
+  color: var(--tema-publico-acento);
+  text-align: center;
+}
+
+.tarjeta-contacto-texto {
+  display: inline;
+}
+
+.tarjeta-contacto-seccion-redes {
+  margin-top: 1.75rem;
+}
+
+.tarjeta-contacto-titulo-redes {
+  margin: 0 0 0.75rem;
+  color: var(--tema-publico-texto-hero);
+}
+
+.tarjeta-contacto-enlace-redes-sociales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tarjeta-contacto-icono-redes {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.enlace-social {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tema-publico-borde-suave);
+  border-radius: 50%;
+  color: var(--tema-publico-texto-hero);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.enlace-social:hover {
+  transform: translateY(-2px);
+  border-color: var(--tema-publico-acento);
+  background: var(--tema-publico-acento);
+  color: var(--tema-publico-texto-oscuro);
+}
+
+.tarjeta-contacto-mapa {
+  width: 100%;
+  min-height: 15rem;
+  margin-top: 1.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+}
+
+.formulario-contacto {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.formulario-contacto-campo {
+  display: block;
+}
+
+.formulario-contacto-etiqueta {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--tema-publico-texto);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.formulario-contacto-input,
+.formulario-contacto-textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--tema-publico-borde-campo);
+  border-radius: 0.5rem;
+  background: var(--tema-publico-fondo-campo);
+  color: var(--tema-publico-texto);
+  font: inherit;
+}
+
+.formulario-contacto-textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.formulario-contacto-input:focus,
+.formulario-contacto-textarea:focus {
+  border-color: var(--tema-publico-acento);
+  outline: 2px solid var(--tema-publico-foco-campo);
+}
+
+.formulario-contacto-exito {
+  margin: 0;
+  color: var(--tema-publico-exito);
+}
+
+.contacto-boton-enviar {
+  justify-self: start;
+}
+
+@media (max-width: 48rem) {
+  .pagina-contacto-disposicion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

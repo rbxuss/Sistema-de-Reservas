@@ -1,0 +1,77 @@
+:root {
+  --tema-fondo-aplicacion: #0a0a0a;
+  --tema-superficie-oscura: #111;
+  --tema-superficie-alternativa: #1a1a1a;
+  --tema-texto-aplicacion: #f5f5f5;
+  --tema-texto-secundario: #b8b8b8;
+  --tema-texto-atenuado: #a3a3a3;
+  --tema-negro: #000;
+  --tema-blanco: #fff;
+  --tema-acento: #fbbf24;
+  --tema-acento-claro: #fcd34d;
+  --tema-acento-oscuro: #d97706;
+  --tema-error: #f87171;
+  --tema-error-suave: #fca5a5;
+  --tema-exito: #22c55e;
+  --tema-informacion: #3b82f6;
+  --tema-borde: rgba(255, 255, 255, 0.08);
+  --tema-borde-campo: rgba(255, 255, 255, 0.15);
+  --tema-borde-fuerte: rgba(255, 255, 255, 0.25);
+  --tema-esqueleto-placeholder: color-mix(in srgb, var(--tema-blanco) 5%, transparent);
+  --tema-esqueleto-placeholder-intenso: color-mix(in srgb, var(--tema-blanco) 10%, transparent);
+  --tema-sombra-oscura: color-mix(in srgb, var(--tema-negro) 20%, transparent);
+  --tema-borde-esqueleto: color-mix(in srgb, var(--tema-blanco) 5%, transparent);
+}
+
+.pagina-inicio,
+.pagina-contacto,
+.pagina-galeria,
+.pagina-habitaciones,
+.pagina-servicios,
+.pagina-reserva,
+.pagina-no-encontrada {
+  --tema-publico-acento: var(--tema-acento);
+  --tema-publico-texto: var(--tema-texto-aplicacion);
+  --tema-publico-texto-blanco: var(--tema-blanco);
+  --tema-publico-texto-oscuro: var(--tema-superficie-oscura);
+  --tema-publico-texto-hero: var(--tema-texto-secundario);
+  --tema-publico-texto-secundario: var(--tema-texto-secundario);
+  --tema-publico-texto-terciario: var(--tema-texto-secundario);
+  --tema-publico-texto-atenuado: var(--tema-texto-atenuado);
+  --tema-publico-fondo: var(--tema-superficie-oscura);
+  --tema-publico-fondo-profundo: var(--tema-fondo-aplicacion);
+  --tema-publico-fondo-alternativo: var(--tema-superficie-alternativa);
+  --tema-publico-fondo-marco: var(--tema-superficie-alternativa);
+  --tema-publico-fondo-dialogo: var(--tema-superficie-oscura);
+  --tema-publico-fondo-llamado: var(--tema-superficie-oscura);
+  --tema-publico-borde: var(--tema-borde);
+  --tema-publico-borde-suave: var(--tema-borde-campo);
+  --tema-publico-borde-campo: var(--tema-borde-campo);
+  --tema-publico-borde-boton: var(--tema-borde-fuerte);
+  --tema-publico-borde-acento: color-mix(in srgb, var(--tema-acento) 20%, transparent);
+  --tema-publico-borde-acento-servicio: color-mix(in srgb, var(--tema-acento) 18%, transparent);
+  --tema-publico-fondo-boton-secundario: color-mix(in srgb, var(--tema-negro) 55%, transparent);
+  --tema-publico-fondo-campo: var(--tema-fondo-aplicacion);
+  --tema-publico-fondo-campo-hover: color-mix(in srgb, var(--tema-blanco) 6%, transparent);
+  --tema-publico-sombra-portada: linear-gradient(90deg, color-mix(in srgb, var(--tema-negro) 84%, transparent), color-mix(in srgb, var(--tema-negro) 42%, transparent) 58%, color-mix(in srgb, var(--tema-negro) 28%, transparent)), linear-gradient(0deg, color-mix(in srgb, var(--tema-negro) 48%, transparent), transparent 55%);
+  --tema-publico-capa-habitacion: linear-gradient(0deg, color-mix(in srgb, var(--tema-negro) 92%, transparent), color-mix(in srgb, var(--tema-negro) 8%, transparent) 78%);
+  --tema-publico-capa-galeria: linear-gradient(0deg, color-mix(in srgb, var(--tema-negro) 45%, transparent), transparent 60%);
+  --tema-publico-capa-tarjeta: linear-gradient(0deg, color-mix(in srgb, var(--tema-negro) 50%, transparent), transparent 65%);
+  --tema-publico-boton-principal: linear-gradient(110deg, var(--tema-acento), var(--tema-acento-oscuro));
+  --tema-publico-boton-principal-hover: linear-gradient(110deg, var(--tema-acento-claro), var(--tema-acento));
+  --tema-publico-brillo-seccion: linear-gradient(90deg, transparent, color-mix(in srgb, var(--tema-acento) 55%, transparent), transparent);
+  --tema-publico-brillo-servicios: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--tema-acento-oscuro) 13%, transparent), transparent 65%);
+  --tema-publico-brillo-llamado: radial-gradient(ellipse at center, color-mix(in srgb, var(--tema-acento-oscuro) 20%, transparent), transparent 70%);
+  --tema-publico-fondo-tarjeta-servicio: color-mix(in srgb, var(--tema-superficie-oscura) 84%, transparent);
+  --tema-publico-fondo-testimonio: color-mix(in srgb, var(--tema-negro) 78%, transparent);
+  --tema-publico-fondo-precio: color-mix(in srgb, var(--tema-negro) 75%, transparent);
+  --tema-publico-fondo-cerrar-dialogo: color-mix(in srgb, var(--tema-negro) 70%, transparent);
+  --tema-publico-fondo-modal: color-mix(in srgb, var(--tema-negro) 78%, transparent);
+  --tema-publico-foco-campo: color-mix(in srgb, var(--tema-acento) 20%, transparent);
+  --tema-publico-acento-capa-servicio: color-mix(in srgb, var(--tema-acento) 12%, transparent);
+  --tema-publico-error: var(--tema-error);
+  --tema-publico-error-secundario: var(--tema-error-suave);
+  --tema-publico-exito: var(--tema-exito);
+  --tema-publico-sombra-tarjeta: color-mix(in srgb, var(--tema-negro) 28%, transparent);
+  --tema-publico-sombra-tarjeta-servicio: color-mix(in srgb, var(--tema-negro) 20%, transparent);
+}

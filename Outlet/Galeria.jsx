@@ -53,21 +53,21 @@ import SEO from "../components/SEO.jsx";
 
 function Galeria() {
   return (
-    <main id="main-content" className="gallery-page">
+    <main id="main-content" className="pagina-galeria">
       <SEO title="Galería - GranDestino Hotel" />
-      <div className="gallery-page__container">
-        <div className="gallery-page__heading">
-          <span className="gallery-page__eyebrow">Visual</span>
-          <h1 className="gallery-page__title">
+      <div className="pagina-galeria-contenedor">
+        <div className="pagina-galeria-encabezado">
+          <span className="pagina-galeria-subtitulo">Visual</span>
+          <h1 className="pagina-galeria-titulo">
             Galería de Espacios
           </h1>
-          <p className="gallery-page__description">Conoce cada rincón de GranDestino.</p>
+          <p className="pagina-galeria-descripcion">Conoce cada rincón de GranDestino.</p>
         </div>
 
         {secciones.map((sec, idx) => (
-          <section key={idx} className="gallery-section">
-            <div className="gallery-section__heading">
-              <h3 className="gallery-section__title">{sec.titulo}</h3>
+          <section key={idx} className="seccion-galeria">
+            <div className="seccion-galeria-encabezado">
+              <h3 className="seccion-galeria-titulo">{sec.titulo}</h3>
             </div>
 
             <Swiper
@@ -80,18 +80,18 @@ function Galeria() {
                 640: { slidesPerView: 2 },
                 1024: { slidesPerView: 3 },
               }}
-              className="gallery-section__carousel"
+              className="seccion-galeria-carrusel"
             >
               {sec.imagenes.map((src, i) => (
                 <SwiperSlide key={i}>
-                  <div className="gallery-card">
+                  <div className="tarjeta-galeria">
                     <img
                       src={src}
                       alt=""
                       loading="lazy"
-                      className="gallery-card__image"
+                      className="tarjeta-galeria-imagen"
                     />
-                    <div className="gallery-card__overlay" />
+                    <div className="tarjeta-galeria-capa" />
                   </div>
                 </SwiperSlide>
               ))}

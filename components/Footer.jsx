@@ -1,26 +1,27 @@
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaTwitter, FaTripadvisor, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock } from "react-icons/fa";
+import "../styles/modules/pie.css";
 
 function Footer() {
   return (
     <footer className="pie">
-      <div className="brillo-pie" aria-hidden="true" />
-      <div className="contenido-pie">
-        <div className="marca-pie">
-          <div className="fila-marca">
-            <div className="logo-pie">
+      <div className="pie-brillo" aria-hidden="true" />
+      <div className="pie-contenido l-contenedor-ancho">
+        <div className="pie-marca">
+          <div className="pie-fila-marca">
+            <div className="pie-logotipo">
               G
             </div>
-            <span className="nombre-marca">GranDestino</span>
+            <span className="pie-nombre">GranDestino</span>
           </div>
-          <p className="descripcion-pie">
+          <p className="pie-descripcion">
             Hotel de lujo con la mejor experiencia en hospedaje, gastronomía y bienestar.
           </p>
         </div>
 
-        <div className="columna-pie">
-          <h4 className="titulo-pie">Enlaces</h4>
-          <ul className="lista-pie">
+        <div className="pie-columna">
+          <h4 className="pie-titulo">Enlaces</h4>
+          <ul className="pie-lista">
             {[
               { to: "/", label: "Inicio" },
               { to: "/habitaciones", label: "Habitaciones" },
@@ -29,8 +30,8 @@ function Footer() {
               { to: "/galeria", label: "Galería" },
               { to: "/contacto", label: "Contacto" },
             ].map(({ to, label }) => (
-              <li key={to}>
-                <Link to={to} className="enlace-pie">
+              <li key={to} className="pie-elemento-lista">
+                <Link to={to} className="pie-enlace">
                   {label}
                 </Link>
               </li>
@@ -38,31 +39,31 @@ function Footer() {
           </ul>
         </div>
 
-        <div className="columna-pie">
-          <h4 className="titulo-pie">Contacto</h4>
-          <ul className="lista-pie contacto-pie">
-            <li className="fila-contacto">
-              <span className="icono-contacto"><FaMapMarkerAlt aria-hidden="true" /></span>
-              <span>Cra. 10 #25-50, Bogotá</span>
+        <div className="pie-columna">
+          <h4 className="pie-titulo">Contacto</h4>
+          <ul className="pie-lista-contacto">
+            <li className="pie-fila-contacto">
+              <span className="pie-icono-contacto"><FaMapMarkerAlt className="pie-icono-contacto-grafico" aria-hidden="true" /></span>
+              <span className="pie-texto-contacto">Cra. 10 #25-50, Bogotá</span>
             </li>
-            <li className="fila-contacto">
-              <span className="icono-contacto"><FaPhoneAlt aria-hidden="true" /></span>
-              <a className="enlace-pie" href="tel:+573001234567">+57 300 123 4567</a>
+            <li className="pie-fila-contacto">
+              <span className="pie-icono-contacto"><FaPhoneAlt className="pie-icono-contacto-grafico" aria-hidden="true" /></span>
+              <a className="pie-enlace" href="tel:+573001234567">+57 300 123 4567</a>
             </li>
-            <li className="fila-contacto">
-              <span className="icono-contacto"><FaEnvelope aria-hidden="true" /></span>
-              <a className="enlace-pie" href="mailto:reservas@grandestino.com">reservas@grandestino.com</a>
+            <li className="pie-fila-contacto">
+              <span className="pie-icono-contacto"><FaEnvelope className="pie-icono-contacto-grafico" aria-hidden="true" /></span>
+              <a className="pie-enlace" href="mailto:reservas@grandestino.com">reservas@grandestino.com</a>
             </li>
-            <li className="fila-contacto">
-              <span className="icono-contacto"><FaClock aria-hidden="true" /></span>
-              <span>Atención 24/7</span>
+            <li className="pie-fila-contacto">
+              <span className="pie-icono-contacto"><FaClock className="pie-icono-contacto-grafico" aria-hidden="true" /></span>
+              <span className="pie-texto-contacto">Atención 24/7</span>
             </li>
           </ul>
         </div>
 
-        <div className="columna-pie">
-          <h4 className="titulo-pie">Redes</h4>
-          <div className="redes-pie">
+        <div className="pie-columna">
+          <h4 className="pie-titulo">Redes</h4>
+          <div className="pie-redes">
             {[
               { icon: FaFacebookF, label: "Facebook", network: "facebook" },
               { icon: FaInstagram, label: "Instagram", network: "instagram" },
@@ -74,24 +75,24 @@ function Footer() {
                 key={label}
                 href="#"
                 aria-label={label}
-                className="enlace-red"
+                className="pie-enlace-redes-sociales"
                 data-network={network}
               >
-                <Icon aria-hidden="true" />
+                <Icon className="pie-icono-red-social" aria-hidden="true" />
               </a>
             ))}
           </div>
-          <p className="descripcion-pie suscripcion-pie">Suscríbete para recibir ofertas exclusivas.</p>
+          <p className="pie-descripcion-suscripcion">Suscríbete para recibir ofertas exclusivas.</p>
         </div>
       </div>
 
-      <div className="inferior-pie">
-        <div className="contenido-inferior">
-          <p>© 2025 GranDestino Hotel.</p>
-          <div className="enlaces-inferiores">
-            <a className="enlace-pie" href="#">Términos</a>
-            <a className="enlace-pie" href="#">Privacidad</a>
-            <a className="enlace-pie" href="#">Cookies</a>
+      <div className="pie-inferior">
+        <div className="pie-contenido-inferior l-contenedor-ancho">
+          <p className="pie-texto-inferior">© 2025 GranDestino Hotel.</p>
+          <div className="pie-enlaces-inferiores">
+            <a className="pie-enlace" href="#">Términos</a>
+            <a className="pie-enlace" href="#">Privacidad</a>
+            <a className="pie-enlace" href="#">Cookies</a>
           </div>
         </div>
       </div>

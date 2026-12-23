@@ -1,0 +1,22 @@
+.seccion-galeria {
+  margin-top: 3rem;
+}
+
+.seccion-galeria-encabezado {
+  margin-bottom: 1rem;
+}
+
+.seccion-galeria-titulo {
+  margin: 0 0 0.6rem;
+  color: var(--tema-publico-texto);
+  font-size: 1.25rem;
+}
+
+.seccion-galeria-carrusel {
+  overflow: hidden;
+}
+
+.tarjeta-galeria {
+  min-height: 18rem;
+  border: 1px solid var(--tema-publico-borde);
+}

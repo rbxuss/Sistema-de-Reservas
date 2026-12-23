@@ -1,0 +1,30 @@
+.inicio-sesion-pagina {
+  --tema-inicio-sesion-borde-pie: rgba(246, 196, 83, 0.18);
+  --tema-inicio-sesion-texto-pie: #b8b8b8;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--tema-fondo-aplicacion);
+}
+
+.inicio-sesion-principal {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: calc(0.25rem * 6);
+}
+
+.inicio-sesion-pie {
+  display: flex;
+  height: 4rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--tema-inicio-sesion-borde-pie);
+}
+
+.inicio-sesion-pie-texto {
+  color: var(--tema-inicio-sesion-texto-pie);
+  font-size: 0.875rem;
+}

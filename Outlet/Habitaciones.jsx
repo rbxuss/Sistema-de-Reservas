@@ -84,28 +84,28 @@ function Habitaciones() {
   };
 
   return (
-    <main id="main-content" className="rooms-page">
+    <main id="main-content" className="pagina-habitaciones">
       <SEO title="Habitaciones - GranDestino Hotel" />
-      <div className="rooms-page__container">
-        <div className="rooms-page__heading">
-          <span className="rooms-page__eyebrow">Exclusividad</span>
-          <h1 className="rooms-page__title">Nuestras Habitaciones</h1>
-          <p className="rooms-page__description">Desde suites de lujo hasta opciones familiares.</p>
+      <div className="pagina-habitaciones-contenedor">
+        <div className="pagina-habitaciones-encabezado">
+          <span className="pagina-habitaciones-subtitulo">Exclusividad</span>
+          <h1 className="pagina-habitaciones-titulo">Nuestras Habitaciones</h1>
+          <p className="pagina-habitaciones-descripcion">Desde suites de lujo hasta opciones familiares.</p>
         </div>
-        <div className="room-grid">
+        <div className="rejilla-habitaciones">
           {habitaciones.map((hab, i) => (
-            <div key={i} className="room-card">
-              <div className="room-card__media">
-                <img src={hab.imagen} alt={hab.nombre} className="room-card__image" />
-                <div className="room-card__overlay" />
-                <div className="room-card__price">
-                  {hab.precio}<span className="room-card__price-unit">/noche</span>
+            <div key={i} className="tarjeta-habitacion">
+              <div className="tarjeta-habitacion-marco">
+                <img src={hab.imagen} alt={hab.nombre} className="tarjeta-habitacion-imagen" />
+                <div className="tarjeta-habitacion-capa" />
+                <div className="tarjeta-habitacion-precio">
+                  {hab.precio}<span className="tarjeta-habitacion-unidad-precio">/noche</span>
                 </div>
               </div>
-              <div className="room-card__body">
-                <h3 className="room-card__title">{hab.nombre}</h3>
-                <p className="room-card__description">{hab.descripcionCorta}</p>
-                <button onClick={() => setSelected(hab)} className="button button--secondary room-card__details">Ver detalles de {hab.nombre}</button>
+              <div className="tarjeta-habitacion-cuerpo">
+                <h3 className="tarjeta-habitacion-titulo">{hab.nombre}</h3>
+                <p className="tarjeta-habitacion-descripcion">{hab.descripcionCorta}</p>
+                <button onClick={() => setSelected(hab)} className="habitacion-boton-detalles">Ver detalles de {hab.nombre}</button>
               </div>
             </div>
           ))}
@@ -113,14 +113,14 @@ function Habitaciones() {
       </div>
 
       {selected && (
-        <div className="room-dialog__backdrop" onClick={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
-          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="room-dialog-title" aria-describedby="room-dialog-description" tabIndex={-1} onKeyDown={handleDialogKeyDown} className="room-dialog">
-            <button onClick={() => setSelected(null)} aria-label="Cerrar detalles de la habitación" className="room-dialog__close">✕</button>
-            <img src={selected.imagen} alt={selected.nombre} className="room-dialog__image" />
-            <h2 id="room-dialog-title" className="room-dialog__title">{selected.nombre}</h2>
-            <p id="room-dialog-description" className="room-dialog__description">{selected.descripcionLarga}</p>
-            <p className="room-dialog__price">{selected.precio} <span className="room-dialog__price-unit">/ noche</span></p>
-            <Link to="/reservas" className="button button--primary room-dialog__reserve">Reservar Ahora</Link>
+        <div className="dialogo-habitacion-fondo" onClick={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="dialogo-habitacion-title" aria-describedby="dialogo-habitacion-description" tabIndex={-1} onKeyDown={handleDialogKeyDown} className="dialogo-habitacion">
+            <button onClick={() => setSelected(null)} aria-label="Cerrar detalles de la habitación" className="dialogo-habitacion-cerrar">✕</button>
+            <img src={selected.imagen} alt={selected.nombre} className="dialogo-habitacion-imagen" />
+            <h2 id="dialogo-habitacion-title" className="dialogo-habitacion-titulo">{selected.nombre}</h2>
+            <p id="dialogo-habitacion-description" className="dialogo-habitacion-descripcion">{selected.descripcionLarga}</p>
+            <p className="dialogo-habitacion-precio">{selected.precio} <span className="dialogo-habitacion-unidad-precio">/ noche</span></p>
+            <Link to="/reservas" className="habitacion-boton-reservar">Reservar Ahora</Link>
           </div>
         </div>
       )}

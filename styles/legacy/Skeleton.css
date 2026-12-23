@@ -1,0 +1,97 @@
+.esqueleto-tarjeta,
+.esqueleto-tabla {
+  border-radius: var(--app-radius-2xl);
+  overflow: hidden;
+  animation: var(--app-animate-pulse);
+}
+
+.esqueleto-tarjeta {
+  background-color: var(--app-color-skeleton-placeholder);
+}
+
+.esqueleto-tarjeta-imagen {
+  height: calc(var(--app-spacing) * 56);
+  background-color: var(--app-color-skeleton-placeholder);
+}
+
+.esqueleto-tarjeta-contenido {
+  padding: calc(var(--app-spacing) * 6);
+}
+
+.esqueleto-tarjeta-contenido > :not(:last-child) {
+  margin-block-end: calc(var(--app-spacing) * 3);
+}
+
+.esqueleto-tarjeta-titulo {
+  width: 75%;
+  height: calc(var(--app-spacing) * 5);
+  border-radius: var(--app-radius-md);
+  background-color: var(--app-color-skeleton-placeholder-strong);
+}
+
+.esqueleto-tarjeta-descripcion,
+.esqueleto-tarjeta-detalle {
+  height: calc(var(--app-spacing) * 3);
+  border-radius: var(--app-radius-md);
+  background-color: var(--app-color-skeleton-placeholder);
+}
+
+.esqueleto-tarjeta-descripcion {
+  width: 100%;
+}
+
+.esqueleto-tarjeta-detalle {
+  width: 66.6667%;
+}
+
+.esqueleto-tarjeta-accion {
+  height: calc(var(--app-spacing) * 10);
+  margin-block-start: calc(var(--app-spacing) * 4);
+  border-radius: var(--app-radius-xl);
+  background-color: var(--app-color-skeleton-placeholder);
+}
+
+.esqueleto-tabla {
+  background-color: var(--app-color-skeleton-surface);
+}
+
+.esqueleto-tabla-encabezado {
+  height: calc(var(--app-spacing) * 12);
+  border-bottom: 1px solid var(--app-color-border-subtle);
+  background-color: var(--app-color-skeleton-placeholder-dark);
+}
+
+.esqueleto-tabla-fila {
+  display: flex;
+  height: calc(var(--app-spacing) * 14);
+  align-items: center;
+  gap: calc(var(--app-spacing) * 4);
+  padding-inline: calc(var(--app-spacing) * 4);
+  border-bottom: 1px solid var(--app-color-border-subtle);
+}
+
+.esqueleto-tabla-celda-corta,
+.esqueleto-tabla-celda-media,
+.esqueleto-tabla-celda-larga,
+.esqueleto-tabla-celda-accion {
+  height: calc(var(--app-spacing) * 3);
+  border-radius: var(--app-radius-md);
+  background-color: var(--app-color-skeleton-placeholder);
+}
+
+.esqueleto-tabla-celda-corta {
+  width: calc(var(--app-spacing) * 10);
+}
+
+.esqueleto-tabla-celda-media {
+  width: calc(var(--app-spacing) * 40);
+  background-color: var(--app-color-skeleton-placeholder-strong);
+}
+
+.esqueleto-tabla-celda-larga {
+  width: calc(var(--app-spacing) * 48);
+}
+
+.esqueleto-tabla-celda-accion {
+  width: calc(var(--app-spacing) * 32);
+}

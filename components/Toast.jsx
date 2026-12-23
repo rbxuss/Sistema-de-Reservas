@@ -1,6 +1,12 @@
 import { createContext, useContext, useState, useCallback } from "react";
+import "../styles/modules/aviso-notificacion.css";
 
 const ToastContext = createContext();
+const nombresClaseTipo = {
+  success: "exito",
+  error: "error",
+  info: "informacion",
+};
 
 let id = 0;
 
@@ -25,17 +31,17 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={{ toast: add }}>
       {children}
       {toasts.length > 0 && (
-        <div className="position-fixed position-bottom-6 position-right-6 layer-999 layout-flex layout-column layout-gap-3 content-width-sm" role="region" aria-label="Notificaciones">
+        <div className="aviso-notificaciones" role="region" aria-label="Notificaciones">
           {toasts.map((t) => (
             <div
               key={t.id}
-              className={`toast-notification toast-notification--${t.type}`}
+              className={`aviso-notificacion is-${nombresClaseTipo[t.type] || t.type}`}
               role={t.type === "error" ? "alert" : "status"}
               aria-atomic="true"
             >
-              <span>{t.message}</span>
-              <button type="button" onClick={() => dismiss(t.id)} aria-label="Cerrar notificación">
-                <span aria-hidden="true">×</span>
+              <span className="aviso-notificacion-mensaje">{t.message}</span>
+              <button className="aviso-notificacion-cerrar" type="button" onClick={() => dismiss(t.id)} aria-label="Cerrar notificación">
+                <span className="aviso-notificacion-icono-cierre" aria-hidden="true">×</span>
               </button>
             </div>
           ))}

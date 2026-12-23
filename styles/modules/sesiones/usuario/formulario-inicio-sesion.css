@@ -1,0 +1,179 @@
+.formulario-inicio-sesion {
+  --tema-inicio-sesion-fondo-tarjeta: #18181855;
+  --tema-inicio-sesion-borde-tarjeta: #333;
+  --tema-inicio-sesion-texto-tarjeta: #f5f5f5;
+  --tema-inicio-sesion-texto-etiqueta: #e5e5e5;
+  --tema-inicio-sesion-fondo-campo: #222;
+  --tema-inicio-sesion-borde-campo: #444;
+  --tema-inicio-sesion-error: #fca5a5;
+  --tema-inicio-sesion-error-borde: #f87171;
+  --tema-inicio-sesion-separador: #444;
+  --tema-inicio-sesion-fondo-google-hover: #303030;
+  --tema-google-rojo: #ea4335;
+  --tema-google-azul: #4285f4;
+  --tema-google-verde: #34a853;
+  --tema-google-amarillo: #fbbc05;
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border: 1px solid var(--tema-inicio-sesion-borde-tarjeta);
+  border-radius: 16px;
+  background-color: var(--tema-inicio-sesion-fondo-tarjeta);
+  color: var(--tema-inicio-sesion-texto-tarjeta);
+}
+
+.formulario-inicio-sesion-encabezado {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.formulario-inicio-sesion-logotipo {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  background-color: var(--tema-acento);
+  color: var(--tema-superficie-oscura);
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 56px;
+}
+
+.formulario-inicio-sesion-titulo {
+  margin: 0 0 8px;
+  color: var(--tema-blanco);
+  font-size: 28px;
+}
+
+.formulario-inicio-sesion-descripcion,
+.formulario-inicio-sesion-registro {
+  color: var(--tema-texto-secundario);
+}
+
+.formulario-inicio-sesion-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formulario-inicio-sesion-etiqueta {
+  color: var(--tema-inicio-sesion-texto-etiqueta);
+  font-size: 14px;
+}
+
+.formulario-inicio-sesion-entrada {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--tema-inicio-sesion-borde-campo);
+  border-radius: 8px;
+  background-color: var(--tema-inicio-sesion-fondo-campo);
+  color: var(--tema-blanco);
+}
+
+.formulario-inicio-sesion-entrada:focus {
+  border-color: var(--tema-acento);
+  outline: 2px solid var(--tema-acento);
+}
+
+.formulario-inicio-sesion-error {
+  color: var(--tema-inicio-sesion-error);
+  font-size: 13px;
+}
+
+.formulario-inicio-sesion-opciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.formulario-inicio-sesion-recordar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formulario-inicio-sesion-casilla {
+  accent-color: var(--tema-acento);
+}
+
+.formulario-inicio-sesion-enlace {
+  color: var(--tema-acento);
+}
+
+.formulario-inicio-sesion-boton,
+.formulario-inicio-sesion-boton-google {
+  padding: 12px;
+  border: 1px solid var(--tema-acento);
+  border-radius: 8px;
+  background-color: var(--tema-acento);
+  color: var(--tema-superficie-oscura);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.formulario-inicio-sesion-boton:hover,
+.formulario-inicio-sesion-boton-google:hover {
+  background-color: var(--tema-acento-claro);
+}
+
+.formulario-inicio-sesion-boton-google {
+  border-color: var(--tema-inicio-sesion-borde-campo);
+  background-color: var(--tema-inicio-sesion-fondo-campo);
+  color: var(--tema-blanco);
+}
+
+.formulario-inicio-sesion-boton-google:hover {
+  background-color: var(--tema-inicio-sesion-fondo-google-hover);
+}
+
+.formulario-inicio-sesion-google-icono {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.formulario-inicio-sesion-google-rojo {
+  fill: var(--tema-google-rojo);
+}
+
+.formulario-inicio-sesion-google-azul {
+  fill: var(--tema-google-azul);
+}
+
+.formulario-inicio-sesion-google-verde {
+  fill: var(--tema-google-verde);
+}
+
+.formulario-inicio-sesion-google-amarillo {
+  fill: var(--tema-google-amarillo);
+}
+
+.formulario-inicio-sesion-separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tema-texto-secundario);
+  font-size: 14px;
+}
+
+.formulario-inicio-sesion-separador::before,
+.formulario-inicio-sesion-separador::after {
+  height: 1px;
+  flex: 1;
+  background-color: var(--tema-inicio-sesion-separador);
+  content: "";
+}
+
+.formulario-inicio-sesion-registro {
+  margin-top: 24px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .formulario-inicio-sesion {
+    padding: 24px 18px;
+  }
+}
