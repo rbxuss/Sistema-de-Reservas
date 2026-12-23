@@ -1,0 +1,46 @@
+.l-contenedor-ancho {
+  width: min(80rem, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .l-contenedor-ancho {
+    width: min(100% - 32px, 80rem);
+  }
+}
+
+.l-oculto-visualmente {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.l-enlace-saltar {
+  --tema-accesibilidad-enlace-saltar-fondo: #fbbf24;
+  --tema-accesibilidad-enlace-saltar-texto: var(--tema-superficie-oscura);
+  --tema-accesibilidad-enlace-saltar-contorno: var(--tema-blanco);
+  position: fixed;
+  z-index: 1000;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0.75rem 1rem;
+  transform: translateY(calc(-100% - 1rem));
+  border-radius: 0.5rem;
+  background: var(--tema-accesibilidad-enlace-saltar-fondo);
+  color: var(--tema-accesibilidad-enlace-saltar-texto);
+  font-weight: 700;
+}
+
+.l-ancho-contenido-maximo {
+  max-width: 80rem;
+  margin-inline: auto;
+}

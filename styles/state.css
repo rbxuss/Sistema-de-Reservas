@@ -1,0 +1,81 @@
+.seccion-animada.is-oculta {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+.seccion-animada.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.aviso-notificacion.is-exito {
+  border-color: var(--tema-aviso-exito-borde);
+  background: var(--tema-aviso-exito-fondo);
+  color: var(--tema-aviso-exito-texto);
+}
+
+.aviso-notificacion.is-error {
+  border-color: var(--tema-aviso-error-borde);
+  background: var(--tema-aviso-error-fondo);
+  color: var(--tema-aviso-error-texto);
+}
+
+.aviso-notificacion.is-informacion {
+  border-color: var(--tema-aviso-informacion-borde);
+  background: var(--tema-aviso-informacion-fondo);
+  color: var(--tema-aviso-informacion-texto);
+}
+
+@media (max-width: 1060px) {
+  .cabecera-sitio-navegacion-movil.is-abierta {
+    display: flex;
+  }
+}
+
+  .panel-administracion-enlace.is-activo {
+    border-color: var(--tema-administracion-activo-borde);
+    background: var(--tema-administracion-activo-fondo);
+    box-shadow: var(--tema-administracion-activo-sombra);
+    color: var(--tema-administracion-acento);
+  }
+
+  .l-enlace-saltar:focus {
+    top: 1rem;
+    left: 1rem;
+    width: auto;
+    height: auto;
+    outline: 2px solid var(--tema-accesibilidad-enlace-saltar-contorno);
+    outline-offset: 2px;
+    transform: translateY(0);
+  }
+
+  .reservas-estado.is-confirmada {
+    border-color: var(--tema-reserva-confirmada-borde);
+    background: var(--tema-reserva-confirmada-fondo);
+    color: var(--tema-reserva-confirmada-texto);
+  }
+
+  .reservas-estado.is-pendiente {
+    border-color: var(--tema-reserva-pendiente-borde);
+    background: var(--tema-reserva-pendiente-fondo);
+    color: var(--tema-reserva-pendiente-texto);
+  }
+
+  .reservas-estado.is-cancelada {
+    border-color: var(--tema-reserva-cancelada-borde);
+    background: var(--tema-reserva-cancelada-fondo);
+    color: var(--tema-reserva-cancelada-texto);
+  }
+
+  .estadistica-valor.is-porcentaje {
+    margin-top: 0.5rem;
+  }
+
+  .campo-formulario.is-invalido {
+    border-color: var(--tema-campo-formulario-borde-invalido);
+  }
+
+  .formulario-inicio-sesion-entrada.is-invalido,
+  .formulario-inicio-sesion-entrada.is-invalido:focus {
+    border-color: var(--tema-inicio-sesion-error-borde);
+  }

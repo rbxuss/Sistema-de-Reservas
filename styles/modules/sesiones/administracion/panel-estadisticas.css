@@ -1,0 +1,187 @@
+.panel-estadisticas-encabezado {
+  margin-bottom: 2rem;
+}
+
+.panel-estadisticas-titulo {
+  color: var(--tema-blanco);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: calc(2 / 1.5);
+}
+
+.panel-estadisticas-bienvenida {
+  margin-top: calc(0.25rem * 1);
+  color: var(--tema-texto-atenuado);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+}
+
+.panel-estadisticas-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: calc(0.25rem * 6);
+}
+
+.estadistica-panel {
+  padding: calc(0.25rem * 6);
+  border-radius: 1rem;
+  background: var(--tema-superficie-oscura);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.estadistica-panel[data-tipo="ocupadas"] {
+  --estadistica-acento: var(--tema-informacion);
+}
+
+.estadistica-panel[data-tipo="libres"] {
+  --estadistica-acento: var(--tema-exito);
+}
+
+.estadistica-panel[data-tipo="pendientes"] {
+  --estadistica-acento: var(--tema-acento);
+}
+
+.estadistica-panel[data-tipo="usuarios"] {
+  --estadistica-acento: var(--tema-informacion);
+}
+
+.estadistica-panel:hover {
+  background: var(--tema-superficie-alternativa);
+}
+
+.estadistica-panel-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(0.25rem * 4);
+}
+
+.estadistica-panel-icono {
+  color: var(--estadistica-acento);
+  font-size: 1.5rem;
+  line-height: calc(2 / 1.5);
+}
+
+.estadistica-panel-grafico {
+  width: calc(0.25rem * 16);
+  height: calc(0.25rem * 16);
+}
+
+.estadistica-panel-grafico .CircularProgressbar-path {
+  stroke: var(--estadistica-acento);
+}
+
+.estadistica-panel-grafico .CircularProgressbar-trail {
+  stroke: var(--tema-superficie-alternativa);
+}
+
+.estadistica-panel-grafico .CircularProgressbar-text {
+  fill: var(--estadistica-acento);
+  font-size: 24px;
+}
+
+.estadistica-panel-etiqueta {
+  color: var(--tema-texto-atenuado);
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+}
+
+.estadistica-valor {
+  color: var(--tema-blanco);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.resumen-rapido {
+  margin-top: calc(0.25rem * 8);
+  padding: calc(0.25rem * 6);
+  border-radius: 1rem;
+  background: var(--tema-superficie-oscura);
+}
+
+.resumen-rapido-titulo {
+  margin-bottom: calc(0.25rem * 4);
+  color: var(--tema-blanco);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: calc(1.75 / 1.125);
+}
+
+.resumen-rapido-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: calc(0.25rem * 4);
+}
+
+.resumen-rapido-elemento {
+  padding: calc(0.25rem * 4);
+  border-radius: 0.75rem;
+}
+
+.resumen-rapido-elemento[data-tipo="informacion"] {
+  background: color-mix(in srgb, var(--tema-informacion) 10%, transparent);
+}
+
+.resumen-rapido-elemento[data-tipo="advertencia"] {
+  background: color-mix(in srgb, var(--tema-acento) 10%, transparent);
+}
+
+.resumen-rapido-elemento[data-tipo="exito"] {
+  background: color-mix(in srgb, var(--tema-exito) 10%, transparent);
+}
+
+.resumen-rapido-etiqueta {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(1.25 / 0.875);
+}
+
+.resumen-rapido-valor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: calc(2 / 1.5);
+}
+
+.resumen-rapido-elemento[data-tipo="informacion"] .resumen-rapido-etiqueta {
+  color: var(--tema-informacion);
+}
+
+.resumen-rapido-elemento[data-tipo="informacion"] .resumen-rapido-valor {
+  color: var(--tema-informacion);
+}
+
+.resumen-rapido-elemento[data-tipo="advertencia"] .resumen-rapido-etiqueta {
+  color: var(--tema-acento-claro);
+}
+
+.resumen-rapido-elemento[data-tipo="advertencia"] .resumen-rapido-valor {
+  color: var(--tema-acento-claro);
+}
+
+.resumen-rapido-elemento[data-tipo="exito"] .resumen-rapido-etiqueta {
+  color: var(--tema-exito);
+}
+
+.resumen-rapido-elemento[data-tipo="exito"] .resumen-rapido-valor {
+  color: var(--tema-exito);
+}
+
+@media (min-width: 40rem) {
+  .panel-estadisticas-cuadricula {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .resumen-rapido-cuadricula {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .panel-estadisticas-cuadricula {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

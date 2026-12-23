@@ -1,0 +1,202 @@
+.pie {
+  --tema-pie-borde: rgba(246, 196, 83, 0.14);
+  --tema-pie-fondo: #0a0a0a;
+  --tema-pie-texto: #d4d4d4;
+  --tema-pie-brillo: radial-gradient(circle at 50% 100%, rgba(246, 196, 83, 0.055), transparent 58%);
+  --tema-pie-logo-fondo: linear-gradient(135deg, #fbbf24, #d97706);
+  --tema-pie-logo-sombra: 0 8px 22px rgba(245, 158, 11, 0.2);
+  --tema-pie-logo-texto: var(--tema-superficie-oscura);
+  --tema-pie-texto-principal: var(--tema-blanco);
+  --tema-pie-texto-secundario: #a3a3a3;
+  --tema-pie-acento: #fbbf24;
+  --tema-pie-borde-social: rgba(255, 255, 255, 0.12);
+  --tema-pie-borde-inferior: rgba(255, 255, 255, 0.08);
+  --tema-pie-texto-inferior: #737373;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--tema-pie-borde);
+  background: var(--tema-pie-fondo);
+  color: var(--tema-pie-texto);
+}
+
+.pie-brillo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--tema-pie-brillo);
+}
+
+.pie-contenido {
+  position: relative;
+  padding-block: 5rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3rem;
+}
+
+.pie-fila-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.pie-logotipo {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: var(--tema-pie-logo-fondo);
+  box-shadow: var(--tema-pie-logo-sombra);
+  color: var(--tema-pie-logo-texto);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.pie-nombre {
+  color: var(--tema-pie-texto-principal);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.pie-descripcion,
+.pie-descripcion-suscripcion {
+  max-width: 18rem;
+  color: var(--tema-pie-texto-secundario);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.pie-titulo {
+  margin-bottom: 1.25rem;
+  color: var(--tema-pie-texto-principal);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pie-lista,
+.pie-lista-contacto {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.pie-enlace {
+  color: var(--tema-pie-texto-secundario);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.pie-enlace:hover,
+.pie-enlace:focus-visible {
+  color: var(--tema-pie-acento);
+}
+
+.pie-fila-contacto {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--tema-pie-texto-secundario);
+}
+
+.pie-icono-contacto {
+  width: 1rem;
+  margin-top: 0.125rem;
+  color: var(--tema-pie-acento);
+  text-align: center;
+}
+
+.pie-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pie-enlace-redes-sociales {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tema-pie-borde-social);
+  border-radius: 50%;
+  color: var(--tema-pie-texto);
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease,
+    color 180ms ease, transform 180ms ease;
+}
+
+.pie-enlace-redes-sociales:hover,
+.pie-enlace-redes-sociales:focus-visible {
+  border-color: var(--tema-pie-acento);
+  background: var(--tema-pie-acento);
+  color: var(--tema-pie-logo-texto);
+  transform: translateY(-2px);
+}
+
+.pie-icono-red-social {
+  font-size: 0.875rem;
+}
+
+.pie-descripcion-suscripcion {
+  font-size: 0.75rem;
+}
+
+.pie-inferior {
+  position: relative;
+  border-top: 1px solid var(--tema-pie-borde-inferior);
+}
+
+.pie-contenido-inferior {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: var(--tema-pie-texto-inferior);
+  font-size: 0.75rem;
+}
+
+.pie-enlaces-inferiores {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pie a:focus-visible {
+  outline: 2px solid var(--tema-pie-acento);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 960px) {
+  .pie-contenido {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pie-contenido {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: 3.5rem;
+  }
+
+  .pie-contenido-inferior {
+    padding-block: 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pie-enlaces-inferiores {
+    flex-wrap: wrap;
+  }
+}

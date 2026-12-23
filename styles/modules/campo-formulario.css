@@ -1,0 +1,39 @@
+.campo-formulario {
+  --tema-campo-formulario-borde: rgba(255, 255, 255, 0.14);
+  --tema-campo-formulario-borde-hover: rgba(255, 255, 255, 0.28);
+  --tema-campo-formulario-fondo: rgba(255, 255, 255, 0.04);
+  --tema-campo-formulario-fondo-enfoque: rgba(255, 255, 255, 0.06);
+  --tema-campo-formulario-texto: #f5f5f5;
+  --tema-campo-formulario-placeholder: #71717a;
+  --tema-campo-formulario-acento-enfoque: #f59e0b;
+  --tema-campo-formulario-sombra-enfoque: 0 0 0 3px rgba(245, 158, 11, 0.15);
+  --tema-campo-formulario-borde-invalido: rgba(248, 113, 113, 0.7);
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--tema-campo-formulario-borde);
+  border-radius: 0.75rem;
+  background: var(--tema-campo-formulario-fondo);
+  color: var(--tema-campo-formulario-texto);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.campo-formulario::placeholder {
+  color: var(--tema-campo-formulario-placeholder);
+}
+
+.campo-formulario:hover {
+  border-color: var(--tema-campo-formulario-borde-hover);
+}
+
+.campo-formulario:focus {
+  outline: none;
+  border-color: var(--tema-campo-formulario-acento-enfoque);
+  box-shadow: var(--tema-campo-formulario-sombra-enfoque);
+  background: var(--tema-campo-formulario-fondo-enfoque);
+}
+
+.campo-formulario-fecha {
+  color-scheme: dark;
+}

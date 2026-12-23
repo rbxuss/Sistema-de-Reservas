@@ -10,34 +10,34 @@ import "swiper/css/autoplay";
 
 function Inicio() {
   return (
-    <main id="main-content">
+    <main id="main-content" className="pagina-inicio">
       <SEO title="GranDestino Hotel - Lujo y Confort" />
       {/* ───── Hero ───── */}
-      <section className="home-hero">
-        <div className="home-hero__inner">
-          <div className="home-hero__content">
-            <span className="home-hero__eyebrow">
+      <section className="portada">
+        <div className="portada-interior">
+          <div className="portada-contenido">
+            <span className="portada-subtitulo">
               Hotel de Lujo
             </span>
-            <h1 className="home-hero__title">
+            <h1 className="portada-titulo">
               Bienvenido a<br />
-              <span className="home-hero__title-accent">
+              <span className="portada-titulo-acento">
                 GranDestino
               </span>
             </h1>
-            <p className="home-hero__description">
+            <p className="portada-descripcion">
               Vive una experiencia única de lujo y confort en el corazón de la ciudad
             </p>
-            <div className="home-hero__actions">
+            <div className="portada-acciones">
               <Link
-                to="/Reservas"
-                className="button button--primary"
+                to="/reservas"
+                className="boton-principal"
               >
                 Reserva Ahora
               </Link>
               <Link
                 to="/habitaciones"
-                className="button button--secondary"
+                className="boton-secundario"
               >
                 Ver Habitaciones
               </Link>
@@ -45,7 +45,7 @@ function Inicio() {
           </div>
         </div>
         <Swiper
-          className="home-hero__carousel"
+          className="portada-carrusel"
           modules={[Autoplay]}
           slidesPerView={1}
           loop={true}
@@ -57,64 +57,60 @@ function Inicio() {
             assetUrl("hung-li-1HbWj9BDbjE-unsplash.jpg"),
           ].map((src, i) => (
             <SwiperSlide key={i}>
-              <div className="home-hero__slide">
-                <img src={src} alt="" className="home-hero__image" />
-                <div className="home-hero__overlay" />
+              <div className="portada-diapositiva">
+                <img src={src} alt="" className="portada-imagen" />
+                <div className="portada-capa" />
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
       </section>
 
-      <div className="home-section-divider" />
+      <div className="divisor-seccion" />
 
       <AnimatedSection>
-      <section className="home-rooms">
-        <div className="home-section-container">
-          <div className="home-section-heading">
-            <span className="home-section-eyebrow">Exclusividad</span>
-            <h2 className="home-section-title">Habitaciones</h2>
-            <p className="home-section-description">
+      <section className="seccion-habitaciones-inicio">
+        <div className="seccion-inicio-contenedor">
+          <div className="seccion-inicio-encabezado">
+            <span className="seccion-inicio-antetitulo">Exclusividad</span>
+            <h2 className="seccion-inicio-titulo">Habitaciones</h2>
+            <p className="seccion-inicio-descripcion">
               Descubre nuestras suites diseñadas para ofrecerte una experiencia inolvidable.
             </p>
           </div>
-          <div className="home-room-grid">
+          <div className="habitaciones-inicio-rejilla">
             {[
               {
                 img: assetUrl("Buenos-Aires-Gran-Brizo-dormitorio-768x567.jpg"),
                 title: "Suite Presidencial",
                 desc: "Vista panorámica, jacuzzi privado, servicio premium",
-                accent: "room-card__accent--gold",
               },
               {
                 img: assetUrl("habitacion-estandar-twin.jpg"),
                 title: "Doble Deluxe",
                 desc: "Espaciosa, diseño moderno y elegante",
-                accent: "room-card__accent--silver",
               },
               {
                 img: assetUrl("NH_Coimbra_Dona_Inês_Room_Standard_River_View_General.jpg"),
                 title: "Familiar",
                 desc: "Perfecta para familias, con zonas de entretenimiento",
-                accent: "room-card__accent--gold",
               },
             ].map((room, i) => (
               <Link
                 key={i}
                 to="/habitaciones"
-                className="home-room-card"
+                className="tarjeta-habitacion-inicio"
               >
                 <img
                   src={room.img}
                   alt={room.title}
-                  className="home-room-card__image"
+                  className="tarjeta-habitacion-inicio-imagen"
                 />
-                <div className="home-room-card__overlay" />
-                <div className="home-room-card__content">
-                  <div className={`room-card__accent ${room.accent}`} />
-                  <h3 className="home-room-card__title">{room.title}</h3>
-                  <p className="home-room-card__description">{room.desc}</p>
-                  <span className="home-room-card__link">
+                <div className="tarjeta-habitacion-inicio-capa" />
+                <div className="tarjeta-habitacion-inicio-contenido">
+                  <h3 className="tarjeta-habitacion-inicio-titulo">{room.title}</h3>
+                  <p className="tarjeta-habitacion-inicio-descripcion">{room.desc}</p>
+                  <span className="tarjeta-habitacion-inicio-enlace">
                     Ver más →
                   </span>
                 </div>
@@ -126,15 +122,15 @@ function Inicio() {
       </AnimatedSection>
 
       <AnimatedSection delay={150}>
-      <section className="home-services">
-        <div className="home-services__background" />
-        <div className="home-section-container">
-          <div className="home-section-heading">
-            <span className="home-section-eyebrow">Premium</span>
-            <h2 className="home-section-title">Servicios</h2>
-            <p className="home-section-description">Todo lo que necesitas para una estadía perfecta.</p>
+      <section className="seccion-servicios-inicio">
+        <div className="servicios-inicio-fondo" />
+        <div className="seccion-inicio-contenedor">
+          <div className="seccion-inicio-encabezado">
+            <span className="seccion-inicio-antetitulo">Premium</span>
+            <h2 className="seccion-inicio-titulo">Servicios</h2>
+            <p className="seccion-inicio-descripcion">Todo lo que necesitas para una estadía perfecta.</p>
           </div>
-          <div className="home-service-grid">
+          <div className="servicios-inicio-rejilla">
             {[
               { icon: "💆", title: "Spa de lujo", desc: "Masajes terapéuticos, faciales rejuvenecedores, sauna y jacuzzi." },
               { icon: "🍽️", title: "Restaurante gourmet", desc: "Platos internacionales con ingredientes frescos." },
@@ -145,11 +141,11 @@ function Inicio() {
             ].map((svc, i) => (
               <div
                 key={i}
-                className="home-service-card"
+                className="tarjeta-servicio-inicio"
               >
-                <div className="home-service-card__icon">{svc.icon}</div>
-                <h3 className="home-service-card__title">{svc.title}</h3>
-                <p className="home-service-card__description">{svc.desc}</p>
+                <div className="tarjeta-servicio-inicio-icono">{svc.icon}</div>
+                <h3 className="tarjeta-servicio-inicio-titulo">{svc.title}</h3>
+                <p className="tarjeta-servicio-inicio-descripcion">{svc.desc}</p>
               </div>
             ))}
           </div>
@@ -158,14 +154,14 @@ function Inicio() {
       </AnimatedSection>
 
       <AnimatedSection delay={300}>
-      <section className="home-gallery">
-        <div className="home-section-container">
-          <div className="home-section-heading">
-            <span className="home-section-eyebrow">Visual</span>
-            <h2 className="home-section-title">Galería</h2>
-            <p className="home-section-description">Explora nuestros espacios.</p>
+      <section className="seccion-galeria-inicio">
+        <div className="seccion-inicio-contenedor">
+          <div className="seccion-inicio-encabezado">
+            <span className="seccion-inicio-antetitulo">Visual</span>
+            <h2 className="seccion-inicio-titulo">Galería</h2>
+            <p className="seccion-inicio-descripcion">Explora nuestros espacios.</p>
           </div>
-          <div className="home-gallery-grid">
+          <div className="galeria-inicio-rejilla">
             {[
               assetUrl("habitacion-estandar-twin.jpg"),
               assetUrl("spa.jpg"),
@@ -178,15 +174,15 @@ function Inicio() {
             ].map((src, i) => (
               <div
                 key={i}
-                className="home-gallery-item"
+                className="elemento-galeria-inicio"
               >
                 <img
                   src={src}
                   alt=""
                   loading="lazy"
-                  className="home-gallery-item__image"
+                  className="elemento-galeria-inicio-imagen"
                 />
-                <div className="home-gallery-item__overlay" />
+                <div className="elemento-galeria-inicio-capa" />
               </div>
             ))}
           </div>
@@ -195,17 +191,17 @@ function Inicio() {
       </AnimatedSection>
 
       <AnimatedSection delay={450}>
-      <section className="home-testimonials">
-        <div className="home-testimonials__background" />
-        <div className="home-testimonials__container">
-          <span className="home-section-eyebrow">Experiencias</span>
-          <h2 className="home-section-title">Testimonios</h2>
+      <section className="seccion-testimonios-inicio">
+        <div className="testimonios-inicio-fondo" />
+        <div className="testimonios-inicio-contenedor">
+          <span className="seccion-inicio-antetitulo">Experiencias</span>
+          <h2 className="seccion-inicio-titulo">Testimonios</h2>
           <Swiper
             modules={[Autoplay]}
             autoplay={{ delay: 4000, disableOnInteraction: false }}
             loop={true}
             slidesPerView={1}
-            className="home-testimonials__carousel"
+            className="testimonios-inicio-carrusel"
           >
             {[
               { quote: "Una experiencia inolvidable, el personal es increíble y el spa fue lo mejor del viaje.", name: "Laura G.", country: "Colombia" },
@@ -213,14 +209,14 @@ function Inicio() {
               { quote: "Excelente ubicación y desayuno de primer nivel. 100% recomendado.", name: "Ana P.", country: "Perú" },
             ].map((t, i) => (
               <SwiperSlide key={i}>
-                <div className="home-testimonial">
-                  <span className="home-testimonial__quote-mark">"</span>
-                  <blockquote className="home-testimonial__quote">
+                <div className="testimonio-inicio">
+                  <span className="testimonio-inicio-comillas">"</span>
+                  <blockquote className="testimonio-inicio-cita">
                     {t.quote}
                   </blockquote>
-                  <div className="home-testimonial__divider" />
-                  <p className="home-testimonial__author">{t.name}</p>
-                  <p className="home-testimonial__location">{t.country}</p>
+                  <div className="testimonio-inicio-separador" />
+                  <p className="testimonio-inicio-autor">{t.name}</p>
+                  <p className="testimonio-inicio-ubicacion">{t.country}</p>
                 </div>
               </SwiperSlide>
             ))}
@@ -231,18 +227,18 @@ function Inicio() {
       </AnimatedSection>
 
       <AnimatedSection delay={600}>
-      <section className="home-callout">
-        <div className="home-callout__background">
-          <div className="home-callout__content">
-            <h2 className="home-callout__title">
+      <section className="llamado-inicio">
+        <div className="llamado-inicio-fondo">
+          <div className="llamado-inicio-contenido">
+            <h2 className="llamado-inicio-titulo">
               ¿Listo para tu próxima estadía?
             </h2>
-            <p className="home-callout__description">
+            <p className="llamado-inicio-descripcion">
               Reserva ahora y vive la mejor experiencia de hospedaje.
             </p>
             <Link
-              to="/Reservas"
-              className="button button--primary"
+              to="/reservas"
+              className="boton-principal"
             >
               Comienza Ahora
             </Link>

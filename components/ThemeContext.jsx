@@ -10,8 +10,8 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     localStorage.setItem("theme", dark ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", dark);
-    document.documentElement.classList.toggle("light", !dark);
+    document.documentElement.classList.toggle("is-tema-oscuro", dark);
+    document.documentElement.classList.toggle("is-tema-claro", !dark);
   }, [dark]);
 
   return (

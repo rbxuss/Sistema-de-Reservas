@@ -1,0 +1,97 @@
+.esqueleto-tarjeta,
+.esqueleto-tabla {
+  border-radius: 1rem;
+  overflow: hidden;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.esqueleto-tarjeta {
+  background-color: var(--tema-esqueleto-placeholder);
+}
+
+.esqueleto-tarjeta-imagen {
+  height: calc(0.25rem * 56);
+  background-color: var(--tema-esqueleto-placeholder);
+}
+
+.esqueleto-tarjeta-contenido {
+  padding: calc(0.25rem * 6);
+}
+
+.esqueleto-tarjeta-contenido > :not(:last-child) {
+  margin-block-end: calc(0.25rem * 3);
+}
+
+.esqueleto-tarjeta-titulo {
+  width: 75%;
+  height: calc(0.25rem * 5);
+  border-radius: 0.25rem;
+  background-color: var(--tema-esqueleto-placeholder-intenso);
+}
+
+.esqueleto-tarjeta-descripcion,
+.esqueleto-tarjeta-detalle {
+  height: calc(0.25rem * 3);
+  border-radius: 0.25rem;
+  background-color: var(--tema-esqueleto-placeholder);
+}
+
+.esqueleto-tarjeta-descripcion {
+  width: 100%;
+}
+
+.esqueleto-tarjeta-detalle {
+  width: 66.6667%;
+}
+
+.esqueleto-tarjeta-accion {
+  height: calc(0.25rem * 10);
+  margin-block-start: calc(0.25rem * 4);
+  border-radius: 0.75rem;
+  background-color: var(--tema-esqueleto-placeholder);
+}
+
+.esqueleto-tabla {
+  background-color: var(--tema-superficie-oscura);
+}
+
+.esqueleto-tabla-encabezado {
+  height: calc(0.25rem * 12);
+  border-bottom: 1px solid var(--tema-borde-esqueleto);
+  background-color: var(--tema-sombra-oscura);
+}
+
+.esqueleto-tabla-fila {
+  display: flex;
+  height: calc(0.25rem * 14);
+  align-items: center;
+  gap: calc(0.25rem * 4);
+  padding-inline: calc(0.25rem * 4);
+  border-bottom: 1px solid var(--tema-borde-esqueleto);
+}
+
+.esqueleto-tabla-celda-corta,
+.esqueleto-tabla-celda-media,
+.esqueleto-tabla-celda-larga,
+.esqueleto-tabla-celda-accion {
+  height: calc(0.25rem * 3);
+  border-radius: 0.25rem;
+  background-color: var(--tema-esqueleto-placeholder);
+}
+
+.esqueleto-tabla-celda-corta {
+  width: calc(0.25rem * 10);
+}
+
+.esqueleto-tabla-celda-media {
+  width: calc(0.25rem * 40);
+  background-color: var(--tema-esqueleto-placeholder-intenso);
+}
+
+.esqueleto-tabla-celda-larga {
+  width: calc(0.25rem * 48);
+}
+
+.esqueleto-tabla-celda-accion {
+  width: calc(0.25rem * 32);
+}

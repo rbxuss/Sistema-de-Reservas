@@ -1,0 +1,80 @@
+.formulario-reserva {
+  display: grid;
+  width: min(52rem, 100%);
+  gap: 1.25rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--tema-publico-borde);
+  border-radius: 1rem;
+  background: var(--tema-publico-fondo);
+}
+
+.formulario-reserva-etiqueta {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--tema-publico-texto);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.formulario-reserva-obligatorio {
+  color: var(--tema-publico-error);
+}
+
+.formulario-reserva-error {
+  margin: 0.45rem 0 0;
+  color: var(--tema-publico-error-secundario);
+  font-size: 0.88rem;
+}
+
+.formulario-reserva .campo-formulario,
+.formulario-reserva-select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--tema-publico-borde-campo);
+  border-radius: 0.5rem;
+  background: var(--tema-publico-fondo-campo);
+  color: var(--tema-publico-texto);
+  font: inherit;
+}
+
+.formulario-reserva input[type="date"] {
+  color-scheme: dark;
+}
+
+.formulario-reserva .campo-formulario:focus,
+.formulario-reserva-select:focus {
+  border-color: var(--tema-publico-acento);
+  outline: 2px solid var(--tema-publico-foco-campo);
+}
+
+.formulario-reserva-opcion {
+  background: var(--tema-publico-fondo);
+  color: var(--tema-publico-texto);
+}
+
+.formulario-reserva-fila-contacto,
+.formulario-reserva-fila-fechas,
+.formulario-reserva-fila-habitacion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.formulario-reserva-campo {
+  display: block;
+}
+
+.reserva-boton-enviar {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 48rem) {
+  .formulario-reserva-fila-contacto,
+  .formulario-reserva-fila-fechas,
+  .formulario-reserva-fila-habitacion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

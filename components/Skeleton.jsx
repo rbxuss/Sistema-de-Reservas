@@ -1,12 +1,14 @@
+import "../styles/modules/esqueleto.css";
+
 export function SkeletonCard() {
   return (
-    <div className="background-color-white-5 border-width-default subtle-border corner-radius-2xl content-clipped presentation-animate-pulse">
-      <div className="height-56 background-color-white-5" />
-      <div className="padding-6 vertical-stack-gap-3">
-        <div className="height-5 background-color-white-10 corner-radius-medium width-3-4" />
-        <div className="height-3 background-color-white-5 corner-radius-medium width-full" />
-        <div className="height-3 background-color-white-5 corner-radius-medium width-2-3" />
-        <div className="height-10 background-color-white-5 corner-radius-xl margin-top-4" />
+    <div className="esqueleto-tarjeta">
+      <div className="esqueleto-tarjeta-imagen" />
+      <div className="esqueleto-tarjeta-contenido">
+        <div className="esqueleto-tarjeta-titulo" />
+        <div className="esqueleto-tarjeta-descripcion" />
+        <div className="esqueleto-tarjeta-detalle" />
+        <div className="esqueleto-tarjeta-accion" />
       </div>
     </div>
   );
@@ -14,14 +16,14 @@ export function SkeletonCard() {
 
 export function SkeletonTable({ rows = 4 }) {
   return (
-    <div className="background-color-111 border-width-default subtle-border corner-radius-2xl content-clipped presentation-animate-pulse">
-      <div className="height-12 background-color-black-20 border-bottom subtle-border" />
+    <div className="esqueleto-tabla">
+      <div className="esqueleto-tabla-encabezado" />
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="height-14 border-bottom subtle-border layout-flex align-items-center padding-inline-4 layout-gap-4">
-          <div className="height-3 background-color-white-5 corner-radius-medium width-10" />
-          <div className="height-3 background-color-white-10 corner-radius-medium width-40" />
-          <div className="height-3 background-color-white-5 corner-radius-medium width-48" />
-          <div className="height-3 background-color-white-5 corner-radius-medium width-32" />
+        <div key={i} className="esqueleto-tabla-fila">
+          <div className="esqueleto-tabla-celda-corta" />
+          <div className="esqueleto-tabla-celda-media" />
+          <div className="esqueleto-tabla-celda-larga" />
+          <div className="esqueleto-tabla-celda-accion" />
         </div>
       ))}
     </div>

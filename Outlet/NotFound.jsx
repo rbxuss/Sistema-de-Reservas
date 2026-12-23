@@ -3,17 +3,17 @@ import { Link } from "react-router-dom";
 function NotFound() {
   return (
     <>
-      <a className="not-found__skip-link" href="#main-content">Saltar al contenido principal</a>
-      <main id="main-content" className="not-found-page">
-        <div className="not-found-page__content">
-          <div className="not-found-page__code">
+      <a className="l-enlace-saltar" href="#main-content">Saltar al contenido principal</a>
+      <main id="main-content" className="pagina-no-encontrada">
+        <div className="pagina-no-encontrada-contenido">
+          <div className="pagina-no-encontrada-codigo">
             404
           </div>
-          <h1 className="not-found-page__title">Página no encontrada</h1>
-          <p className="not-found-page__description">La página que buscas no existe o fue movida.</p>
+          <h1 className="pagina-no-encontrada-titulo">Página no encontrada</h1>
+          <p className="pagina-no-encontrada-descripcion">La página que buscas no existe o fue movida.</p>
           <Link
             to="/"
-            className="button button--primary not-found-page__link"
+            className="no-encontrada-enlace"
           >
             Volver al inicio
           </Link>

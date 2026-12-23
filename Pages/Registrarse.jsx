@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { useForm } from "../components/useForm.js";
 import { useToast } from "../components/Toast.jsx";
 import SEO from "../components/SEO.jsx";
+import "../styles/modules/campo-formulario.css";
+import "../styles/modules/sesiones/usuario/registro-cuenta.css";
 
 function Registrarse() {
   const { values, errors, handleChange, handleBlur, validate, reset } = useForm({
@@ -40,70 +42,70 @@ function Registrarse() {
     }
   };
 
-  const inp = (field) => `form-control ${errors[field] ? "form-control--invalid" : ""}`;
+  const inp = (field) => `campo-formulario ${errors[field] ? "is-invalido" : ""}`;
 
   return (
-    <div className="minimum-height-screen layout-flex layout-column background-color-0a0a0a">
-      <a className="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <div className="registro-cuenta">
+      <a className="l-enlace-saltar" href="#main-content">Saltar al contenido principal</a>
       <SEO title="Registrarse - GranDestino" />
-      <header className="glass-dark border-bottom subtle-border">
-        <div className="content-width-7xl margin-inline-auto layout-flex align-items-center distribute-between padding-inline-6 on-wide-screen-padding-inline-12 height-20">
-          <Link to="/" className="layout-flex align-items-center layout-gap-3">
-            <div className="width-9 height-9 corner-radius-lg background-gradient-br gradient-start-amber-400 gradient-end-amber-600 layout-flex align-items-center content-center text-color-black font-weight-bold font-size-lg">G</div>
-            <span className="font-display font-size-xl font-weight-bold letter-spacing-wide text-color-white">GranDestino</span>
+      <header className="registro-cuenta-cabecera">
+        <div className="registro-cuenta-cabecera-contenedor l-ancho-contenido-maximo">
+          <Link to="/" className="registro-cuenta-identidad">
+            <div className="registro-cuenta-logotipo">G</div>
+            <span className="registro-cuenta-nombre">GranDestino</span>
           </Link>
         </div>
       </header>
 
-      <main id="main-content" className="layout-grow layout-flex align-items-center content-center padding-6">
-        <div className="glass corner-radius-2xl padding-8 on-medium-screen-padding-10 width-full content-width-md border-width-default subtle-border">
-          <div className="text-align-center margin-bottom-8">
-            <div className="width-16 height-16 corner-radius-2xl background-gradient-br gradient-start-amber-400 gradient-end-amber-600 layout-flex align-items-center content-center text-color-black font-size-2xl font-weight-bold margin-inline-auto margin-bottom-5 box-shadow-lg box-shadow-amber-500-20">G</div>
-            <h2 className="font-display font-size-3xl font-weight-bold text-color-white">Registrarse</h2>
-            <p className="text-subtle font-size-sm margin-top-2">Completa tus datos para crear una cuenta</p>
+      <main id="main-content" className="registro-cuenta-principal">
+        <div className="registro-cuenta-panel">
+          <div className="registro-cuenta-encabezado">
+            <div className="registro-cuenta-simbolo">G</div>
+            <h2 className="registro-cuenta-titulo">Registrarse</h2>
+            <p className="registro-cuenta-descripcion">Completa tus datos para crear una cuenta</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="layout-flex layout-column layout-gap-4">
-            <div className="layout-grid grid-columns-2 layout-gap-3">
-              <div>
-                <label htmlFor="register-first-name" className="layout-block font-size-sm font-weight-medium text-readable margin-bottom-1">Nombre</label>
+          <form onSubmit={handleSubmit} className="registro-cuenta-formulario">
+            <div className="registro-cuenta-cuadricula-nombres">
+              <div className="registro-cuenta-campo">
+                <label htmlFor="register-first-name" className="registro-cuenta-etiqueta">Nombre</label>
                 <input id="register-first-name" type="text" name="nombre" autoComplete="given-name" value={values.nombre} onChange={handleChange} onBlur={handleBlur} placeholder="Juan" className={inp("nombre")} aria-invalid={Boolean(errors.nombre)} aria-describedby={errors.nombre ? "register-first-name-error" : undefined} required />
-                {errors.nombre && <p id="register-first-name-error" className="text-danger-400 font-size-xs margin-top-1" role="alert">{errors.nombre}</p>}
+                {errors.nombre && <p id="register-first-name-error" className="registro-cuenta-error" role="alert">{errors.nombre}</p>}
               </div>
-              <div>
-                <label htmlFor="register-last-name" className="layout-block font-size-sm font-weight-medium text-readable margin-bottom-1">Apellido</label>
+              <div className="registro-cuenta-campo">
+                <label htmlFor="register-last-name" className="registro-cuenta-etiqueta">Apellido</label>
                 <input id="register-last-name" type="text" name="apellido" autoComplete="family-name" value={values.apellido} onChange={handleChange} onBlur={handleBlur} placeholder="Pérez" className={inp("apellido")} aria-invalid={Boolean(errors.apellido)} aria-describedby={errors.apellido ? "register-last-name-error" : undefined} required />
-                {errors.apellido && <p id="register-last-name-error" className="text-danger-400 font-size-xs margin-top-1" role="alert">{errors.apellido}</p>}
+                {errors.apellido && <p id="register-last-name-error" className="registro-cuenta-error" role="alert">{errors.apellido}</p>}
               </div>
             </div>
-            <div>
-              <label htmlFor="register-phone" className="layout-block font-size-sm font-weight-medium text-readable margin-bottom-1">Teléfono</label>
+            <div className="registro-cuenta-campo">
+              <label htmlFor="register-phone" className="registro-cuenta-etiqueta">Teléfono</label>
               <input id="register-phone" type="tel" name="telefono" autoComplete="tel" value={values.telefono} onChange={handleChange} placeholder="+57 300 123 4567" className={inp("telefono")} />
             </div>
-            <div>
-              <label htmlFor="register-email" className="layout-block font-size-sm font-weight-medium text-readable margin-bottom-1">Correo Electrónico</label>
+            <div className="registro-cuenta-campo">
+              <label htmlFor="register-email" className="registro-cuenta-etiqueta">Correo Electrónico</label>
               <input id="register-email" type="email" name="email" autoComplete="email" value={values.email} onChange={handleChange} onBlur={handleBlur} placeholder="tu@correo.com" className={inp("email")} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "register-email-error" : undefined} required />
-              {errors.email && <p id="register-email-error" className="text-danger-400 font-size-xs margin-top-1" role="alert">{errors.email}</p>}
+              {errors.email && <p id="register-email-error" className="registro-cuenta-error" role="alert">{errors.email}</p>}
             </div>
-            <div>
-              <label htmlFor="register-password" className="layout-block font-size-sm font-weight-medium text-readable margin-bottom-1">Contraseña</label>
+            <div className="registro-cuenta-campo">
+              <label htmlFor="register-password" className="registro-cuenta-etiqueta">Contraseña</label>
               <input id="register-password" type="password" name="password" autoComplete="new-password" value={values.password} onChange={handleChange} onBlur={handleBlur} placeholder="••••••••" className={inp("password")} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "register-password-error" : undefined} required />
-              {errors.password && <p id="register-password-error" className="text-danger-400 font-size-xs margin-top-1" role="alert">{errors.password}</p>}
+              {errors.password && <p id="register-password-error" className="registro-cuenta-error" role="alert">{errors.password}</p>}
             </div>
-            <button type="submit" className="width-full padding-block-3 background-gradient-r gradient-start-amber-500 gradient-end-amber-600 on-hover-gradient-start-amber-400 on-hover-gradient-end-amber-500 text-color-black font-weight-bold corner-radius-xl motion-transition-all box-shadow-lg box-shadow-amber-500-25 margin-top-2">
+            <button type="submit" className="registro-cuenta-boton">
               Crear Cuenta
             </button>
           </form>
 
-          <p className="text-align-center font-size-sm text-subtle margin-top-6">
+          <p className="registro-cuenta-enlace-inicio">
             ¿Ya tienes una cuenta?{" "}
-            <Link to="/login" className="text-accent-400 on-hover-text-accent-300 font-weight-semibold">Inicia sesión</Link>
+            <Link to="/login" className="registro-cuenta-enlace">Inicia sesión</Link>
           </p>
         </div>
       </main>
 
-      <footer className="height-16 border-top subtle-border layout-flex align-items-center content-center">
-        <p className="font-size-sm text-subtle">&copy; 2025 GranDestino.</p>
+      <footer className="registro-cuenta-pie">
+        <p className="registro-cuenta-pie-texto">&copy; 2025 GranDestino.</p>
       </footer>
     </div>
   );

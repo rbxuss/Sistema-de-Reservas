@@ -35,66 +35,66 @@ function Reservas() {
     reset();
   };
 
-  const inputClass = (field) => `form-control ${errors[field] ? "form-control--invalid" : ""}`;
+  const inputClass = (field) => `campo-formulario ${errors[field] ? "is-invalido" : ""}`;
 
   return (
-    <main id="main-content" className="booking-page">
+    <main id="main-content" className="pagina-reserva">
       <SEO title="Reservas - GranDestino Hotel" />
-      <div className="booking-page__container">
-        <div className="booking-page__heading">
-          <span className="booking-page__eyebrow">Reserva</span>
-          <h1 className="booking-page__title">Reserva tu estancia</h1>
-          <p className="booking-page__description">Completa el formulario y confirma tu reserva.</p>
+      <div className="pagina-reserva-contenedor">
+        <div className="pagina-reserva-encabezado">
+          <span className="pagina-reserva-subtitulo">Reserva</span>
+          <h1 className="pagina-reserva-titulo">Reserva tu estancia</h1>
+          <p className="pagina-reserva-descripcion">Completa el formulario y confirma tu reserva.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="booking-form">
-          <div>
-            <label htmlFor="booking-name" className="booking-form__label">Nombre completo <span className="booking-form__required">*</span></label>
+        <form onSubmit={handleSubmit} className="formulario-reserva">
+          <div className="formulario-reserva-campo">
+            <label htmlFor="booking-name" className="formulario-reserva-etiqueta">Nombre completo <span className="formulario-reserva-obligatorio">*</span></label>
             <input id="booking-name" type="text" name="nombre" autoComplete="name" value={values.nombre} onChange={handleChange} onBlur={handleBlur} placeholder="Tu nombre" className={inputClass("nombre")} aria-invalid={Boolean(errors.nombre)} aria-describedby={errors.nombre ? "booking-name-error" : undefined} required />
-            {errors.nombre && <p id="booking-name-error" className="booking-form__error" role="alert">{errors.nombre}</p>}
+            {errors.nombre && <p id="booking-name-error" className="formulario-reserva-error" role="alert">{errors.nombre}</p>}
           </div>
 
-          <div className="booking-form__contact-row">
-            <div>
-              <label htmlFor="booking-email" className="booking-form__label">Email <span className="booking-form__required">*</span></label>
+          <div className="formulario-reserva-fila-contacto">
+            <div className="formulario-reserva-campo">
+              <label htmlFor="booking-email" className="formulario-reserva-etiqueta">Email <span className="formulario-reserva-obligatorio">*</span></label>
               <input id="booking-email" type="email" name="email" autoComplete="email" value={values.email} onChange={handleChange} onBlur={handleBlur} placeholder="tu@email.com" className={inputClass("email")} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "booking-email-error" : undefined} required />
-              {errors.email && <p id="booking-email-error" className="booking-form__error" role="alert">{errors.email}</p>}
+              {errors.email && <p id="booking-email-error" className="formulario-reserva-error" role="alert">{errors.email}</p>}
             </div>
-            <div>
-              <label htmlFor="booking-phone" className="booking-form__label">Teléfono</label>
+            <div className="formulario-reserva-campo">
+              <label htmlFor="booking-phone" className="formulario-reserva-etiqueta">Teléfono</label>
               <input id="booking-phone" type="tel" name="telefono" autoComplete="tel" value={values.telefono} onChange={handleChange} placeholder="+57 300..." className={inputClass("telefono")} />
             </div>
           </div>
 
-          <div className="booking-form__date-row">
-            <div>
-              <label htmlFor="booking-checkin" className="booking-form__label">Entrada <span className="booking-form__required">*</span></label>
-              <input id="booking-checkin" type="date" name="fechaEntrada" value={values.fechaEntrada} onChange={handleChange} onBlur={handleBlur} className={`${inputClass("fechaEntrada")} form-control--date`} aria-invalid={Boolean(errors.fechaEntrada)} aria-describedby={errors.fechaEntrada ? "booking-checkin-error" : undefined} required />
-              {errors.fechaEntrada && <p id="booking-checkin-error" className="booking-form__error" role="alert">{errors.fechaEntrada}</p>}
+          <div className="formulario-reserva-fila-fechas">
+            <div className="formulario-reserva-campo">
+              <label htmlFor="booking-checkin" className="formulario-reserva-etiqueta">Entrada <span className="formulario-reserva-obligatorio">*</span></label>
+              <input id="booking-checkin" type="date" name="fechaEntrada" value={values.fechaEntrada} onChange={handleChange} onBlur={handleBlur} className={inputClass("fechaEntrada")} aria-invalid={Boolean(errors.fechaEntrada)} aria-describedby={errors.fechaEntrada ? "booking-checkin-error" : undefined} required />
+              {errors.fechaEntrada && <p id="booking-checkin-error" className="formulario-reserva-error" role="alert">{errors.fechaEntrada}</p>}
             </div>
-            <div>
-              <label htmlFor="booking-checkout" className="booking-form__label">Salida <span className="booking-form__required">*</span></label>
-              <input id="booking-checkout" type="date" name="fechaSalida" value={values.fechaSalida} onChange={handleChange} onBlur={handleBlur} className={`${inputClass("fechaSalida")} form-control--date`} aria-invalid={Boolean(errors.fechaSalida)} aria-describedby={errors.fechaSalida ? "booking-checkout-error" : undefined} required />
-              {errors.fechaSalida && <p id="booking-checkout-error" className="booking-form__error" role="alert">{errors.fechaSalida}</p>}
+            <div className="formulario-reserva-campo">
+              <label htmlFor="booking-checkout" className="formulario-reserva-etiqueta">Salida <span className="formulario-reserva-obligatorio">*</span></label>
+              <input id="booking-checkout" type="date" name="fechaSalida" value={values.fechaSalida} onChange={handleChange} onBlur={handleBlur} className={inputClass("fechaSalida")} aria-invalid={Boolean(errors.fechaSalida)} aria-describedby={errors.fechaSalida ? "booking-checkout-error" : undefined} required />
+              {errors.fechaSalida && <p id="booking-checkout-error" className="formulario-reserva-error" role="alert">{errors.fechaSalida}</p>}
             </div>
           </div>
 
-          <div className="booking-form__room-row">
-            <div>
-              <label htmlFor="booking-room" className="booking-form__label">Tipo</label>
-              <select id="booking-room" name="tipoHabitacion" value={values.tipoHabitacion} onChange={handleChange} className="booking-form__select">
+          <div className="formulario-reserva-fila-habitacion">
+            <div className="formulario-reserva-campo">
+              <label htmlFor="booking-room" className="formulario-reserva-etiqueta">Tipo</label>
+              <select id="booking-room" name="tipoHabitacion" value={values.tipoHabitacion} onChange={handleChange} className="formulario-reserva-select">
                 {tiposHabitacion.map(({ value, label }) => (
-                  <option key={value} value={value} className="booking-form__option">{label}</option>
+                  <option key={value} value={value} className="formulario-reserva-opcion">{label}</option>
                 ))}
               </select>
             </div>
-            <div>
-              <label htmlFor="booking-guests" className="booking-form__label">Personas</label>
+            <div className="formulario-reserva-campo">
+              <label htmlFor="booking-guests" className="formulario-reserva-etiqueta">Personas</label>
               <input id="booking-guests" type="number" name="personas" min={1} max={10} value={values.personas} onChange={handleChange} className={inputClass("personas")} />
             </div>
           </div>
 
-          <button type="submit" className="button button--primary booking-form__submit">
+          <button type="submit" className="reserva-boton-enviar">
             Confirmar Reserva
           </button>
         </form>

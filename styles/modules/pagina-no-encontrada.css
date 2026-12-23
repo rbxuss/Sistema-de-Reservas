@@ -1,0 +1,35 @@
+.pagina-no-encontrada {
+  display: grid;
+  min-height: 75vh;
+  padding: 7rem 1.5rem 4rem;
+  place-items: center;
+  text-align: center;
+}
+
+.pagina-no-encontrada-contenido {
+  max-width: 40rem;
+}
+
+.pagina-no-encontrada-codigo {
+  color: var(--tema-publico-acento);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(5rem, 15vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pagina-no-encontrada-titulo {
+  margin: 1rem 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.pagina-no-encontrada-descripcion {
+  margin: 0 0 1.5rem;
+  color: var(--tema-publico-texto-secundario);
+  line-height: 1.7;
+}
+
+.no-encontrada-enlace {
+  margin-top: 0.25rem;
+}

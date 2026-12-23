@@ -1,0 +1,185 @@
+.m-usuarios-administracion {
+  color: #f5f5f5;
+}
+
+.m-usuarios-administracion-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.m-usuarios-administracion-titulo {
+  margin: 0;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.m-usuarios-administracion-resumen {
+  margin: 0.25rem 0 0;
+  color: #a3a3a3;
+  font-size: 0.875rem;
+}
+
+.m-usuarios-administracion-boton-nuevo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: linear-gradient(110deg, #fbbf24, #d97706);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.m-usuarios-administracion-boton-nuevo:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.m-usuarios-administracion-buscador {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.m-usuarios-administracion-icono-busqueda {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  color: #a3a3a3;
+  transform: translateY(-50%);
+}
+
+.m-usuarios-administracion-campo-busqueda {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.m-usuarios-administracion-campo-busqueda::placeholder {
+  color: #737373;
+}
+
+.m-usuarios-administracion-campo-busqueda:focus {
+  border-color: #f59e0b;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+}
+
+.m-usuarios-administracion-tabla {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  background: #111;
+}
+
+.m-usuarios-administracion-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.m-usuarios-administracion-fila-encabezado {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.m-usuarios-administracion-tabla th,
+.m-usuarios-administracion-tabla td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.m-usuarios-administracion-tabla th {
+  color: #a3a3a3;
+  font-weight: 600;
+}
+
+.m-usuarios-administracion-tabla th:last-child,
+.m-usuarios-administracion-acciones {
+  text-align: right;
+}
+
+.m-usuarios-administracion-tabla tbody tr {
+  transition: background-color 180ms ease;
+}
+
+.m-usuarios-administracion-tabla tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.m-usuarios-administracion-tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.m-usuarios-administracion-dato-secundario {
+  color: #a3a3a3;
+}
+
+.m-usuarios-administracion-nombre {
+  color: #fff;
+  font-weight: 500;
+}
+
+.m-usuarios-administracion-dato-atenuado {
+  color: #8b8b8b;
+}
+
+.m-usuarios-administracion-acciones {
+  white-space: nowrap;
+}
+
+.m-usuarios-administracion-acciones button {
+  margin-left: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.m-usuarios-administracion-accion-editar {
+  color: #fbbf24;
+}
+
+.m-usuarios-administracion-accion-editar:hover {
+  color: #fcd34d;
+}
+
+.m-usuarios-administracion-accion-eliminar {
+  color: #f87171;
+}
+
+.m-usuarios-administracion-accion-eliminar:hover {
+  color: #fca5a5;
+}
+
+@media (max-width: 48rem) {
+  .m-usuarios-administracion-encabezado {
+    align-items: flex-start;
+  }
+
+  .m-usuarios-administracion-tabla {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .m-usuarios-administracion-tabla table {
+    min-width: 44rem;
+  }
+}

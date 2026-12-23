@@ -1,0 +1,80 @@
+.pagina-contacto,
+.pagina-galeria,
+.pagina-habitaciones,
+.pagina-servicios,
+.pagina-reserva {
+  min-height: calc(100vh - 5rem);
+  padding: 8rem 1.5rem 5rem;
+}
+
+.pagina-contacto-contenedor,
+.pagina-galeria-contenedor,
+.pagina-habitaciones-contenedor,
+.pagina-servicios-contenedor,
+.pagina-reserva-contenedor {
+  width: min(80rem, 100%);
+  margin-inline: auto;
+}
+
+.pagina-contacto-encabezado,
+.pagina-galeria-encabezado,
+.pagina-habitaciones-encabezado,
+.pagina-servicios-encabezado,
+.pagina-reserva-encabezado {
+  max-width: 46rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.portada-subtitulo,
+.seccion-inicio-antetitulo,
+.pagina-contacto-subtitulo,
+.pagina-galeria-subtitulo,
+.pagina-habitaciones-subtitulo,
+.pagina-servicios-subtitulo,
+.pagina-servicios-eventos-subtitulo,
+.pagina-reserva-subtitulo {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--tema-publico-acento);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.seccion-inicio-titulo,
+.pagina-contacto-titulo,
+.pagina-galeria-titulo,
+.pagina-habitaciones-titulo,
+.pagina-servicios-titulo,
+.pagina-servicios-eventos-titulo,
+.pagina-reserva-titulo {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+
+.seccion-inicio-descripcion,
+.pagina-contacto-descripcion,
+.pagina-galeria-descripcion,
+.pagina-habitaciones-descripcion,
+.pagina-servicios-descripcion,
+.pagina-servicios-eventos-descripcion,
+.pagina-reserva-descripcion {
+  margin: 0.85rem 0 0;
+  color: var(--tema-publico-texto-secundario);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 48rem) {
+  .pagina-contacto,
+  .pagina-galeria,
+  .pagina-habitaciones,
+  .pagina-servicios,
+  .pagina-reserva {
+    padding: 7rem 1.25rem 3.5rem;
+  }
+}

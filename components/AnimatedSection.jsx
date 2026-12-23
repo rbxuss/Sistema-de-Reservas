@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import "../styles/modules/seccion-animada.css";
 
-export default function AnimatedSection({ children, className = "", delay = 0 }) {
+export default function AnimatedSection({ children, delay = 0 }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -23,9 +24,7 @@ export default function AnimatedSection({ children, className = "", delay = 0 })
   return (
     <div
       ref={ref}
-      className={`animated-section ${
-        visible ? "animated-section--visible" : "animated-section--hidden"
-      } ${className}`}
+      className={`seccion-animada ${visible ? "is-visible" : "is-oculta"}`}
     >
       {children}
     </div>

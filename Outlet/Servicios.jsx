@@ -70,71 +70,71 @@ import SEO from "../components/SEO.jsx";
 
 function Servicios() {
   return (
-    <main id="main-content" className="services-page">
+    <main id="main-content" className="pagina-servicios">
       <SEO title="Servicios - GranDestino Hotel" />
-      <div className="services-page__container">
-        <div className="services-page__heading">
-          <span className="services-page__eyebrow">Premium</span>
-          <h1 className="services-page__title">
+      <div className="pagina-servicios-contenedor">
+        <div className="pagina-servicios-encabezado">
+          <span className="pagina-servicios-subtitulo">Premium</span>
+          <h1 className="pagina-servicios-titulo">
             Nuestros Servicios
           </h1>
-          <p className="services-page__description">
+          <p className="pagina-servicios-descripcion">
             Todo lo que necesitas para una estadía inolvidable.
           </p>
         </div>
 
-        <div className="services-grid">
+        <div className="rejilla-servicios">
           {servicios.map((s, i) => (
             <div
               key={i}
-              className="service-card"
+              className="tarjeta-servicio"
             >
-              <div className="service-card__media">
+              <div className="tarjeta-servicio-marco">
                 <img
                   src={s.imagen}
                   alt={s.nombre}
-                  className="service-card__image"
+                  className="tarjeta-servicio-imagen"
                 />
-                <div className="service-card__overlay" />
-                <div className="service-card__icon">{s.icono}</div>
+                <div className="tarjeta-servicio-capa" />
+                <div className="tarjeta-servicio-icono">{s.icono}</div>
               </div>
-              <div className="service-card__body">
-                <h3 className="service-card__title">{s.nombre}</h3>
-                <p className="service-card__description">{s.descripcion}</p>
+              <div className="tarjeta-servicio-cuerpo">
+                <h3 className="tarjeta-servicio-titulo">{s.nombre}</h3>
+                <p className="tarjeta-servicio-descripcion">{s.descripcion}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Eventos */}
-        <div className="services-events__heading">
-          <span className="services-events__eyebrow">Experiencias</span>
-          <h2 className="services-events__title">
+        <div className="pagina-servicios-eventos-encabezado">
+          <span className="pagina-servicios-eventos-subtitulo">Experiencias</span>
+          <h2 className="pagina-servicios-eventos-titulo">
             Eventos & Experiencias
           </h2>
-          <p className="services-events__description">
+          <p className="pagina-servicios-eventos-descripcion">
             Disfruta de actividades diseñadas para sorprenderte.
           </p>
         </div>
 
-        <div className="events-grid">
+        <div className="rejilla-eventos">
           {eventos.map((e, i) => (
             <div
               key={i}
-              className="event-card"
+              className="tarjeta-evento"
             >
-              <div className="event-card__media">
+              <div className="tarjeta-evento-marco">
                 <img
                   src={e.imagen}
                   alt={e.titulo}
-                  className="event-card__image"
+                  className="tarjeta-evento-imagen"
                 />
-                <div className="event-card__overlay" />
+                <div className="tarjeta-evento-capa" />
               </div>
-              <div className="event-card__body">
-                <div className="event-card__icon">{e.icono}</div>
-                <h3 className="event-card__title">{e.titulo}</h3>
-                <p className="event-card__description">{e.descripcion}</p>
+              <div className="tarjeta-evento-cuerpo">
+                <div className="tarjeta-evento-icono">{e.icono}</div>
+                <h3 className="tarjeta-evento-titulo">{e.titulo}</h3>
+                <p className="tarjeta-evento-descripcion">{e.descripcion}</p>
               </div>
             </div>
           ))}

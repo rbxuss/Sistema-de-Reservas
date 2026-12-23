@@ -1,0 +1,81 @@
+.tarjeta-habitacion-inicio,
+.tarjeta-servicio-inicio,
+.tarjeta-servicio,
+.tarjeta-evento,
+.tarjeta-habitacion {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--tema-publico-borde);
+  border-radius: 1rem;
+  background: var(--tema-publico-fondo);
+  color: inherit;
+}
+
+.tarjeta-habitacion-marco,
+.tarjeta-servicio-marco,
+.tarjeta-evento-marco {
+  position: relative;
+  height: 14rem;
+  overflow: hidden;
+  background: var(--tema-publico-fondo-marco);
+}
+
+.tarjeta-habitacion-imagen,
+.tarjeta-servicio-marco,
+.tarjeta-evento-marco {
+  width: 100%;
+  height: 100%;
+}
+
+.tarjeta-habitacion-capa,
+.tarjeta-servicio-capa,
+.tarjeta-evento-capa {
+  position: absolute;
+  inset: 0;
+  background: var(--tema-publico-capa-tarjeta);
+  pointer-events: none;
+}
+
+.tarjeta-habitacion-inicio,
+.elemento-galeria-inicio,
+.tarjeta-galeria,
+.tarjeta-habitacion,
+.tarjeta-servicio,
+.tarjeta-evento {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta-habitacion-inicio:hover,
+.tarjeta-habitacion:hover,
+.tarjeta-servicio:hover,
+.tarjeta-evento:hover,
+.tarjeta-galeria:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--tema-publico-sombra-tarjeta);
+  border-color: var(--tema-publico-borde-acento);
+}
+
+.tarjeta-servicio-inicio:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--tema-publico-sombra-tarjeta-servicio);
+  border-color: var(--tema-publico-borde-acento-servicio);
+}
+
+.tarjeta-habitacion-inicio-imagen,
+.elemento-galeria-inicio-imagen,
+.tarjeta-galeria-imagen,
+.tarjeta-habitacion-imagen,
+.tarjeta-servicio-imagen,
+.tarjeta-evento-imagen {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.tarjeta-habitacion-inicio:hover .tarjeta-habitacion-inicio-imagen,
+.elemento-galeria-inicio:hover .elemento-galeria-inicio-imagen,
+.tarjeta-galeria:hover .tarjeta-galeria-imagen,
+.tarjeta-habitacion:hover .tarjeta-habitacion-imagen,
+.tarjeta-servicio:hover .tarjeta-servicio-imagen,
+.tarjeta-evento:hover .tarjeta-evento-imagen {
+  transform: scale(1.05);
+}

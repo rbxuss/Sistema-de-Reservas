@@ -1,0 +1,149 @@
+.panel-administracion {
+  --tema-administracion-fondo: #0a0a0a;
+  --tema-administracion-barra: var(--tema-superficie-oscura);
+  --tema-administracion-borde: rgba(255, 255, 255, 0.08);
+  --tema-administracion-texto: var(--tema-blanco);
+  --tema-administracion-texto-secundario: #b8b8b8;
+  --tema-administracion-hover-fondo: rgba(255, 255, 255, 0.06);
+  --tema-administracion-activo-borde: rgba(245, 158, 11, 0.2);
+  --tema-administracion-activo-fondo: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.08));
+  --tema-administracion-activo-sombra: inset 3px 0 0 #f59e0b;
+  --tema-administracion-acento: #fbbf24;
+  --tema-administracion-volver-texto: #a3a3a3;
+  --tema-administracion-volver-hover-fondo: var(--tema-esqueleto-placeholder);
+  display: flex;
+  min-height: 100vh;
+  background: var(--tema-administracion-fondo);
+}
+
+.panel-administracion-barra {
+  display: flex;
+  flex-direction: column;
+  width: 16rem;
+  background: var(--tema-administracion-barra);
+}
+
+.panel-administracion-cabecera {
+  padding: 1.5rem;
+}
+
+.panel-administracion-identidad {
+  display: flex;
+  align-items: center;
+  gap: calc(0.25rem * 3);
+}
+
+.panel-administracion-logotipo {
+  display: flex;
+  width: calc(0.25rem * 9);
+  height: calc(0.25rem * 9);
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background-image: linear-gradient(to bottom right in oklab, --tema-acento-claro, --tema-acento-oscuro);
+  color: var(--tema-negro);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.panel-administracion-identidad-texto {
+  display: block;
+  color: var(--tema-blanco);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.panel-administracion-identidad-subtitulo {
+  display: block;
+  color: var(--tema-administracion-texto-secundario);
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+}
+
+.panel-administracion-menu {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.panel-administracion-enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  color: var(--tema-administracion-texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.panel-administracion-enlace:hover {
+  background: var(--tema-administracion-hover-fondo);
+  color: var(--tema-administracion-texto);
+}
+
+.panel-administracion-icono-enlace {
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.panel-administracion-pie {
+  padding: 1rem;
+}
+
+.panel-administracion-enlace-volver {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  color: var(--tema-administracion-volver-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panel-administracion-enlace-volver:hover {
+  background: var(--tema-administracion-volver-hover-fondo);
+  color: var(--tema-blanco);
+}
+
+.panel-administracion-contenido {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 64rem) {
+  .panel-administracion {
+    flex-direction: column;
+  }
+
+  .panel-administracion-barra {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--tema-administracion-borde);
+  }
+
+  .panel-administracion-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .panel-administracion-enlace {
+    width: auto;
+  }
+
+  .panel-administracion-contenido {
+    padding: 1.25rem;
+  }
+}
