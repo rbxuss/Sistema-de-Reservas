@@ -16,11 +16,13 @@ export function ToastProvider({ children }) {
   const add = useCallback((message, type = "success") => {
     const tid = ++id;
     setToasts((prev) => [...prev, { id: tid, message, type }]);
-    if (type !== "error") {
-      setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== tid));
-      }, 6000);
-    }
+
+    // Los errores duran más, el resto menos
+    const duracion = type === "error" ? 6000 : 5000;
+
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== tid));
+    }, duracion);
   }, []);
 
   const dismiss = (toastId) => {

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "../components/useForm.js";
 import { useToast } from "../components/Toast.jsx";
 import SEO from "../components/SEO.jsx";
@@ -6,6 +6,8 @@ import "../styles/modules/campo-formulario.css";
 import "../styles/modules/sesiones/usuario/registro-cuenta.css";
 
 function Registrarse() {
+  const navigate = useNavigate();
+
   const { values, errors, handleChange, handleBlur, validate, reset } = useForm({
     nombre: "", apellido: "", telefono: "", email: "", password: "",
   });
@@ -36,6 +38,7 @@ function Registrarse() {
       } else {
         toast("Cuenta creada exitosamente", "success");
         reset();
+        navigate(data.data?.rol === "administrador" ? "/admin" : "/");
       }
     } catch {
       toast("Error de conexión con el servidor", "error");
