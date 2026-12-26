@@ -1,13 +1,19 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { FaMoon, FaSun } from "react-icons/fa";
+import { FaMoon, FaSun, FaUserCircle } from "react-icons/fa";
 import { useTheme } from "../components/ThemeContext.jsx";
-import "../styles/modules/cabecera-sitio.css";
+import "../styles/legacy/header.css";
 
 function Header() {
-  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const { dark, toggle } = useTheme();
+  const navigate = useNavigate();
+
+  const [usuario, setUsuario] = useState(() => {
+    const guardado = localStorage.getItem("usuario");
+    return guardado ? JSON.parse(guardado) : null;
+  });
+  const [menuUsuarioAbierto, setMenuUsuarioAbierto] = useState(false);
 
   const links = [
     { to: "/", label: "Inicio" },
@@ -24,37 +30,91 @@ function Header() {
 
   return (
     <header className="cabecera-sitio">
-          <Link className="cabecera-sitio-marca" to="/">
-            <div className="cabecera-sitio-nombre">
-              <span className="cabecera-sitio-inicial">G</span>ranDestino
-            </div>
+      <Link className="cabecera-sitio-marca" to="/">
+        <div className="cabecera-sitio-nombre">
+          <span className="cabecera-sitio-inicial">G</span>ranDestino
+        </div>
+      </Link>
+
+      <nav className="cabecera-sitio-navegacion">
+        {links.map(({ to, label }) => (
+          <Link key={to} to={to} className="cabecera-sitio-enlace">
+            {label}
           </Link>
+        ))}
+      </nav>
 
-          <nav className="cabecera-sitio-navegacion">
-            {links.map(({ to, label }) => (
-              <Link key={to} to={to} className="cabecera-sitio-enlace">
-                {label}
-              </Link>
-            ))}
-          </nav>
+      <ul
+        className={`cabecera-sitio-navegacion-movil ${
+          menuOpen ? "is-abierta" : ""
+        }`}
+      >
+        {links.map(({ to, label }) => (
+          <Link key={to} to={to} className="cabecera-sitio-enlace-movil">
+            {label}
+          </Link>
+        ))}
+      </ul>
 
-          <ul className={`cabecera-sitio-navegacion-movil ${menuOpen ? "is-abierta" : ""}`}>
-            {links.map(({ to, label }) => (
-              <Link key={to} to={to} className="cabecera-sitio-enlace-movil">
-                {label}
-              </Link>
-            ))}
-          </ul>
+      <div className="cabecera-sitio-acciones">
+        <button className="cabecera-sitio-boton-tema" onClick={toggle}>
+          <FaSun className="cabecera-sitio-icono-tema" />
+        </button>
 
-          <div className="cabecera-sitio-acciones">
-            <button className="cabecera-sitio-boton-tema" onClick={toggle}>
-              <FaSun className="cabecera-sitio-icono-tema" />
+        {usuario ? (
+          <div className="cabecera-sitio-cuenta">
+            <button
+              type="button"
+              aria-label="Opciones de usuario"
+              className="cabecera-sitio-boton-cuenta"
+              onClick={() => setMenuUsuarioAbierto(!menuUsuarioAbierto)}
+            >
+              <FaUserCircle />
             </button>
-            <Link className="cabecera-sitio-enlace-inicio-sesion" to="/login"> Iniciar sesión </Link>
-            <button className="cabecera-sitio-boton-menu" onClick={toggleMenu} aria-label="Abrir menú">
-              {menuOpen ? '✕' : '☰'}
-            </button>
+
+            {menuUsuarioAbierto && (
+              <div className="cabecera-sitio-menu-cuenta">
+                <p className="cabecera-sitio-saludo">Hola, {usuario.nombre}</p>
+
+                {usuario.rol === "administrador" && (
+                  <Link to="/admin" className="cabecera-sitio-opcion-cuenta">
+                    Panel de administración
+                  </Link>
+                )}
+
+                <Link to="/reservas" className="cabecera-sitio-opcion-cuenta">
+                  Hacer una reserva
+                </Link>
+
+                <button
+                  type="button"
+                  className="cabecera-sitio-opcion-cuenta cabecera-sitio-opcion-salir"
+                  onClick={() => {
+                    localStorage.removeItem("usuario");
+                    setUsuario(null);
+                    setMenuUsuarioAbierto(false);
+                    navigate("/");
+                  }}
+                >
+                  Cerrar sesión
+                </button>
+              </div>
+            )}
           </div>
+        ) : (
+          <Link className="cabecera-sitio-enlace-inicio-sesion" to="/login">
+            Iniciar sesión
+          </Link>
+        )}
+
+        <button
+          className="cabecera-sitio-boton-menu"
+          onClick={toggleMenu}
+          aria-label="Abrir menú"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+      </div>
     </header>
   );
 }
