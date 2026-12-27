@@ -11,6 +11,7 @@ import Login from "./Login.jsx";
 import AdminApp from "../pagesAdmin/AdminApp.jsx";
 import Registrarse from "./Registrarse.jsx";
 import NotFound from "../Outlet/NotFound.jsx";
+import Perfil from "./Perfil.jsx";
 
 function Layout() {
   return (
@@ -34,7 +35,8 @@ function User() {
         <Route path="/galeria" element={<Galeria />} />
         <Route path="/contacto" element={<Contacto />} />
       </Route>
-
+      
+      <Route path="/perfil" element={<Perfil />} /> 
       <Route path="/login" element={<Login />} />
       <Route path="/registrarse" element={<Registrarse />} />
       <Route path="/admin/*" element={<AdminApp />} />

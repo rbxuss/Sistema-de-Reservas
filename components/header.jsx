@@ -88,7 +88,7 @@ function Header() {
                 <button
                   className="cabecera-sitio-opcion-cuenta"
                   onClick={() => {
-                    navigate("/perfil");
+                    navigate("/Perfil");
                   }}
                 >
                   Ver perfil

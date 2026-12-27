@@ -1,0 +1,198 @@
+.perfil-principal {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.perfil-layout {
+  display: grid;
+  width: min(100%, 70rem);
+  min-height: 34rem;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  background: var(--tema-superficie-alternativa);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+  color: var(--tema-texto-aplicacion);
+}
+
+.perfil-barra-lateral {
+  padding: 2rem 1.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(ellipse at top left, rgba(251, 191, 36, 0.1), transparent 55%),
+    color-mix(in srgb, var(--tema-superficie-oscura) 65%, transparent);
+}
+
+.perfil-identidad {
+  padding: 0 0.5rem 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.perfil-avatar {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  margin: 0 auto 0.9rem;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--tema-acento-claro), var(--tema-acento-oscuro));
+  box-shadow: 0 8px 28px rgba(217, 119, 6, 0.24);
+  color: var(--tema-superficie-oscura);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.perfil-identidad-titulo {
+  color: var(--tema-blanco);
+  font-weight: 700;
+}
+
+.perfil-identidad-descripcion {
+  margin-top: 0.25rem;
+  color: var(--tema-texto-atenuado);
+  font-size: 0.875rem;
+}
+
+.perfil-navegacion {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.perfil-navegacion-boton {
+  min-height: 2.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--tema-texto-secundario);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.perfil-navegacion-boton:hover,
+.perfil-navegacion-boton.is-activo {
+  border-color: rgba(251, 191, 36, 0.2);
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--tema-acento-claro);
+}
+
+.perfil-navegacion-boton:focus-visible {
+  outline: 2px solid var(--tema-acento-claro);
+  outline-offset: 2px;
+}
+
+.perfil-contenido {
+  align-self: stretch;
+  padding: clamp(2rem, 5vw, 3.5rem);
+}
+
+.perfil-etiqueta {
+  margin-bottom: 0.55rem;
+  color: var(--tema-acento-claro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.perfil-titulo {
+  color: var(--tema-blanco);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.perfil-descripcion {
+  margin-top: 0.65rem;
+  color: var(--tema-texto-atenuado);
+  line-height: 1.6;
+}
+
+.perfil-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.perfil-dato {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.perfil-dato-etiqueta {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--tema-texto-atenuado);
+  font-size: 0.8rem;
+}
+
+.perfil-dato-valor {
+  overflow-wrap: anywhere;
+  color: var(--tema-texto-aplicacion);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .perfil-layout {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-barra-lateral {
+    padding: 1.5rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .perfil-identidad {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0 0 1.25rem;
+    text-align: left;
+  }
+
+  .perfil-avatar {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .perfil-navegacion {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    overflow-x: auto;
+  }
+
+  .perfil-navegacion-boton {
+    flex: 0 0 auto;
+  }
+
+  .perfil-contenido {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .perfil-principal {
+    padding: 1rem;
+  }
+
+  .perfil-datos {
+    grid-template-columns: 1fr;
+  }
+}
