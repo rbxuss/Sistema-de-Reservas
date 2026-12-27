@@ -1,12 +1,13 @@
 import Iniciosesion from "./iniciosesion.jsx";
-import Header from "../components/header.jsx";
+import LoginHeader from "../components/LoginHeader.jsx";
 import "../styles/modules/sesiones/usuario/inicio-sesion-pagina.css";
 
 function Login() {
   return (
     <div className="inicio-sesion-pagina">
       <a className="l-enlace-saltar" href="#main-content">Saltar al contenido principal</a>
-      <Header />
+      <LoginHeader />
+
       <main id="main-content" className="inicio-sesion-principal">
         <Iniciosesion />
       </main>

@@ -40,7 +40,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.5rem;
-  background-image: linear-gradient(to bottom right in oklab, --tema-acento-claro, --tema-acento-oscuro);
+  background-color: var(--tema-acento);
+  background-image: linear-gradient(to bottom right, var(--tema-acento-claro), var(--tema-acento-oscuro));
   color: var(--tema-negro);
   font-size: 1.125rem;
   font-weight: 700;
@@ -87,7 +88,8 @@
   justify-content: center;
   margin: 0 auto calc(0.25rem * 5);
   border-radius: 1rem;
-  background-image: linear-gradient(to bottom right in oklab, --tema-acento-claro, --tema-acento-oscuro);
+  background-color: var(--tema-acento);
+  background-image: linear-gradient(to bottom right, var(--tema-acento-claro), var(--tema-acento-oscuro));
   box-shadow: var(--tema-registro-logo-sombra);
   color: var(--tema-negro);
   font-size: 1.5rem;
@@ -143,7 +145,8 @@
   padding-block: calc(0.25rem * 3);
   border: 0;
   border-radius: 0.75rem;
-  background-image: linear-gradient(to right in oklab, --tema-acento, --tema-acento-oscuro);
+  background-color: var(--tema-acento);
+  background-image: linear-gradient(to right, var(--tema-acento), var(--tema-acento-oscuro));
   box-shadow: var(--tema-registro-boton-sombra);
   color: var(--tema-negro);
   font-weight: 700;
@@ -151,7 +154,7 @@
 }
 
 .registro-cuenta-boton:hover {
-  background-image: linear-gradient(to right in oklab, --tema-acento-claro, --tema-acento);
+  background-image: linear-gradient(to right, var(--tema-acento-claro), var(--tema-acento));
 }
 
 .registro-cuenta-enlace-inicio {

@@ -45,9 +45,8 @@ function Header() {
       </nav>
 
       <ul
-        className={`cabecera-sitio-navegacion-movil ${
-          menuOpen ? "is-abierta" : ""
-        }`}
+        className={`cabecera-sitio-navegacion-movil ${menuOpen ? "is-abierta" : ""
+          }`}
       >
         {links.map(({ to, label }) => (
           <Link key={to} to={to} className="cabecera-sitio-enlace-movil">
@@ -87,6 +86,16 @@ function Header() {
                 </Link>
 
                 <button
+                  className="cabecera-sitio-opcion-cuenta"
+                  onClick={() => {
+                    navigate("/perfil");
+                  }}
+                >
+                  Ver perfil
+                </button>
+
+
+                <button
                   type="button"
                   className="cabecera-sitio-opcion-cuenta cabecera-sitio-opcion-salir"
                   onClick={() => {
@@ -102,9 +111,9 @@ function Header() {
             )}
           </div>
         ) : (
-          <Link className="cabecera-sitio-enlace-inicio-sesion" to="/login">
+          <button className="cabecera-sitio-enlace-inicio-sesion" onClick={() => navigate("/login")}>
             Iniciar sesión
-          </Link>
+          </button>
         )}
 
         <button

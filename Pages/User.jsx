@@ -34,6 +34,7 @@ function User() {
         <Route path="/galeria" element={<Galeria />} />
         <Route path="/contacto" element={<Contacto />} />
       </Route>
+
       <Route path="/login" element={<Login />} />
       <Route path="/registrarse" element={<Registrarse />} />
       <Route path="/admin/*" element={<AdminApp />} />
