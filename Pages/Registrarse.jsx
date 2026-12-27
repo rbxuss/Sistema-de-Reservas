@@ -4,6 +4,7 @@ import { useToast } from "../components/Toast.jsx";
 import SEO from "../components/SEO.jsx";
 import "../styles/modules/campo-formulario.css";
 import "../styles/modules/sesiones/usuario/registro-cuenta.css";
+import LoginHeader from "../components/LoginHeader.jsx";
 
 function Registrarse() {
   const navigate = useNavigate();
@@ -51,14 +52,8 @@ function Registrarse() {
     <div className="registro-cuenta">
       <a className="l-enlace-saltar" href="#main-content">Saltar al contenido principal</a>
       <SEO title="Registrarse - GranDestino" />
-      <header className="registro-cuenta-cabecera">
-        <div className="registro-cuenta-cabecera-contenedor l-ancho-contenido-maximo">
-          <Link to="/" className="registro-cuenta-identidad">
-            <div className="registro-cuenta-logotipo">G</div>
-            <span className="registro-cuenta-nombre">GranDestino</span>
-          </Link>
-        </div>
-      </header>
+      
+      <LoginHeader />
 
       <main id="main-content" className="registro-cuenta-principal">
         <div className="registro-cuenta-panel">

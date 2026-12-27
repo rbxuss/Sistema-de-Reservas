@@ -18,11 +18,13 @@ function Iniciosesion() {
     if (!valid) return;
 
     try {
+
       const res = await fetch("/api/usuarios/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: values.email, contrasena: values.password }),
       });
+
       const data = await res.json();
       if (!res.ok || data.error) {
         toast(data.error || "No se pudo iniciar sesión", "error");
@@ -32,6 +34,10 @@ function Iniciosesion() {
       localStorage.setItem("usuario", JSON.stringify(data.data));
       toast("Inicio de sesión exitoso", "success");
       navigate(data.data?.rol === "administrador" ? "/admin" : "/");
+      setTimeout(() => {
+        localStorage.removeItem("usuario");
+        toast("Vuelve a ingresar", "error");
+      }, 1600000);
     } catch {
       toast("Error de conexión con el servidor", "error");
     }
