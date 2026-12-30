@@ -1,5 +1,9 @@
 import * as usuariosService from "../services/usuarios.service.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+//import jwt from "jsonwebtoken";
+//import { jwt_secret } from "../config/env.js";
+
+//const token = jwt.sign({id : usuario.id}, jwt_secret, { expiresIn: "15m" });
 
 export const listar = asyncHandler(async (req, res) => {
   res.json(await usuariosService.listar(req.query));

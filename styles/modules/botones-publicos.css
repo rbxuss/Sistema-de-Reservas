@@ -57,3 +57,16 @@
   border-color: var(--tema-publico-acento);
   background: var(--tema-publico-fondo-campo-hover);
 }
+
+html.is-tema-claro .boton-secundario,
+html.is-tema-claro .habitacion-boton-detalles {
+  color: var(--tema-texto-aplicacion);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+html.is-tema-claro .boton-secundario:hover,
+html.is-tema-claro .habitacion-boton-detalles:hover {
+  border-color: var(--tema-publico-acento);
+  background: #f8fafc;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}

@@ -266,6 +266,31 @@
   box-shadow: var(--tema-cabecera-sombra);
 }
 
+html.is-tema-claro .cabecera-sitio {
+  --tema-cabecera-borde: rgba(15, 23, 42, 0.12);
+  --tema-cabecera-fondo: linear-gradient(110deg, #ffffff, #f8fafc 55%, #f1f5f9);
+  --tema-cabecera-sombra: 0 8px 24px rgba(15, 23, 42, 0.1);
+  --tema-cabecera-marca: #1f2937;
+  --tema-cabecera-sombra-acento: 0 0 16px rgba(180, 83, 9, 0.2);
+  --tema-cabecera-enlace: #475569;
+  --tema-cabecera-enlace-hover: rgba(15, 23, 42, 0.06);
+  --tema-cabecera-boton-borde: rgba(180, 83, 9, 0.45);
+  --tema-cabecera-boton-tema-fondo: linear-gradient(145deg, rgba(180, 83, 9, 0.12), rgba(15, 23, 42, 0.03));
+  --tema-cabecera-boton-tema-borde: rgba(180, 83, 9, 0.35);
+  --tema-cabecera-boton-tema-sombra: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 14px rgba(15, 23, 42, 0.1);
+  --tema-cabecera-boton-tema-sombra-hover: 0 0 0 4px rgba(180, 83, 9, 0.1), 0 7px 20px rgba(15, 23, 42, 0.14);
+  --tema-cabecera-filtro-acento: drop-shadow(0 0 6px rgba(180, 83, 9, 0.3));
+  --tema-cabecera-menu-borde: rgba(180, 83, 9, 0.45);
+  --tema-cabecera-menu-fondo: linear-gradient(145deg, #fbbf24, #d97706);
+  --tema-cabecera-menu-texto: #20180a;
+  --tema-cabecera-menu-sombra: 0 4px 14px rgba(180, 83, 9, 0.18);
+  --tema-cabecera-menu-borde-hover: #92400e;
+  --tema-cabecera-menu-fondo-hover: linear-gradient(145deg, #fcd34d, #fbbf24);
+  --tema-cabecera-menu-sombra-hover: 0 0 0 4px rgba(180, 83, 9, 0.12), 0 7px 20px rgba(15, 23, 42, 0.16);
+  --tema-cabecera-menu-focus: #92400e;
+  --tema-cabecera-movil-fondo: #ffffff;
+}
+
 .cabecera-sitio-marca {
     display: flex;
     align-items: center;
@@ -325,7 +350,7 @@
     padding: 0 16px;
     border: 1px solid var(--tema-cabecera-boton-borde);
     border-radius: 999px;
-    color: var(--tema-superficie-oscura);
+    color: #20180a;
     background: var(--tema-cabecera-boton-fondo);
     font-size: 0.88rem;
     font-weight: 700;
@@ -372,7 +397,7 @@
 }
 
 .cabecera-sitio-boton-tema:hover {
-    color: var(--tema-superficie-oscura);
+    color: #20180a;
     background: var(--tema-cabecera-boton-fondo);
     border-color: var(--tema-acento-claro);
     box-shadow: var(--tema-cabecera-boton-tema-sombra-hover);
@@ -443,7 +468,7 @@
 }
 
 .cabecera-sitio-enlace-movil {
-    color: var(--tema-blanco);
+    color: var(--tema-cabecera-enlace);
     font-size: 0.9rem;
 }
 

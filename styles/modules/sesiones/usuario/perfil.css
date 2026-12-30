@@ -144,6 +144,37 @@
   font-weight: 600;
 }
 
+html.is-tema-claro .perfil-layout {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+}
+
+html.is-tema-claro .perfil-barra-lateral {
+  border-color: rgba(15, 23, 42, 0.08);
+  background:
+    radial-gradient(ellipse at top left, rgba(251, 191, 36, 0.12), transparent 55%),
+    #f8fafc;
+}
+
+html.is-tema-claro .perfil-identidad {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html.is-tema-claro .perfil-avatar {
+  color: #20180a;
+}
+
+html.is-tema-claro .perfil-identidad-titulo,
+html.is-tema-claro .perfil-titulo {
+  color: #1f2937;
+}
+
+html.is-tema-claro .perfil-dato {
+  border-color: rgba(15, 23, 42, 0.08);
+  background: #f8fafc;
+}
+
 @media (max-width: 700px) {
   .perfil-layout {
     min-height: 0;

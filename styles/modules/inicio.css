@@ -168,6 +168,21 @@
   font-weight: 600;
 }
 
+html.is-tema-claro .pagina-inicio .portada-titulo,
+html.is-tema-claro .pagina-inicio .portada-descripcion,
+html.is-tema-claro .pagina-inicio .tarjeta-habitacion-inicio {
+  color: #f8fafc;
+}
+
+html.is-tema-claro .pagina-inicio .portada-titulo-acento,
+html.is-tema-claro .pagina-inicio .tarjeta-habitacion-inicio-enlace {
+  color: #fcd34d;
+}
+
+html.is-tema-claro .pagina-inicio .tarjeta-habitacion-inicio-descripcion {
+  color: #e2e8f0;
+}
+
 .seccion-servicios-inicio {
   background: var(--tema-publico-fondo);
 }
