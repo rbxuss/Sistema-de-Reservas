@@ -23,6 +23,26 @@
   --tema-borde-esqueleto: color-mix(in srgb, var(--tema-blanco) 5%, transparent);
 }
 
+html.is-tema-claro {
+  color-scheme: light;
+  --tema-fondo-aplicacion: #f8fafc;
+  --tema-superficie-oscura: #ffffff;
+  --tema-superficie-alternativa: #f1f5f9;
+  --tema-texto-aplicacion: #1f2937;
+  --tema-texto-secundario: #475569;
+  --tema-texto-atenuado: #64748b;
+  --tema-acento: #b45309;
+  --tema-acento-claro: #92400e;
+  --tema-acento-oscuro: #a16207;
+  --tema-error: #dc2626;
+  --tema-error-suave: #b91c1c;
+  --tema-exito: #15803d;
+  --tema-informacion: #1d4ed8;
+  --tema-borde: rgba(15, 23, 42, 0.12);
+  --tema-borde-campo: rgba(15, 23, 42, 0.2);
+  --tema-borde-fuerte: rgba(15, 23, 42, 0.3);
+}
+
 .pagina-inicio,
 .pagina-contacto,
 .pagina-galeria,
@@ -74,4 +94,21 @@
   --tema-publico-exito: var(--tema-exito);
   --tema-publico-sombra-tarjeta: color-mix(in srgb, var(--tema-negro) 28%, transparent);
   --tema-publico-sombra-tarjeta-servicio: color-mix(in srgb, var(--tema-negro) 20%, transparent);
+}
+
+html.is-tema-claro .pagina-inicio,
+html.is-tema-claro .pagina-contacto,
+html.is-tema-claro .pagina-galeria,
+html.is-tema-claro .pagina-habitaciones,
+html.is-tema-claro .pagina-servicios,
+html.is-tema-claro .pagina-reserva,
+html.is-tema-claro .pagina-no-encontrada {
+  --tema-publico-texto-oscuro: #1f2937;
+  --tema-publico-boton-principal: linear-gradient(110deg, #fbbf24, #f59e0b);
+  --tema-publico-boton-principal-hover: linear-gradient(110deg, #fcd34d, #fbbf24);
+  --tema-publico-fondo-boton-secundario: #ffffff;
+  --tema-publico-borde-boton: rgba(180, 83, 9, 0.35);
+  --tema-publico-fondo-tarjeta-servicio: #f8fafc;
+  --tema-publico-fondo-testimonio: #ffffff;
+  --tema-publico-fondo-precio: #f1f5f9;
 }

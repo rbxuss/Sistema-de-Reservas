@@ -56,8 +56,17 @@ function Header() {
       </ul>
 
       <div className="cabecera-sitio-acciones">
-        <button className="cabecera-sitio-boton-tema" onClick={toggle}>
-          <FaSun className="cabecera-sitio-icono-tema" />
+        <button
+          type="button"
+          className="cabecera-sitio-boton-tema"
+          onClick={toggle}
+          aria-label={dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
+        >
+          {dark ? (
+            <FaSun className="cabecera-sitio-icono-tema" />
+          ) : (
+            <FaMoon className="cabecera-sitio-icono-tema" />
+          )}
         </button>
 
         {usuario ? (
