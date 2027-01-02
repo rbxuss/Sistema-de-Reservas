@@ -15,9 +15,15 @@ const toInt = (value, fallback) => {
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
+const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret) {
+  throw new Error("Falta configurar JWT_SECRET en backend/.env");
+}
+
 export const env = {
   port: toInt(process.env.PORT, 3001),
   corsOrigin: process.env.CORS_ORIGIN || "*",
+  jwtSecret,
   db: {
     host: process.env.DB_HOST || "localhost",
     port: toInt(process.env.DB_PORT, 3306),
@@ -27,3 +33,7 @@ export const env = {
     connectionLimit: toInt(process.env.DB_POOL_LIMIT, 10),
   },
 };
+
+//$jwtSecret = node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))"
+//Add-Content -Path .\backend\.env -Value "JWT_SECRET=$jwtSecret"
+//pnpm run server

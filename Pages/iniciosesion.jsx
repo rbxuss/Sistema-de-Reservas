@@ -4,7 +4,22 @@ import { useToast } from "../components/Toast.jsx";
 import SEO from "../components/SEO.jsx";
 import "../styles/modules/sesiones/usuario/formulario-inicio-sesion.css";
 
+function obtenerExpiracionToken(token) {
+  const segmentoPayload = token.split(".")[1];
+  if (!segmentoPayload) return null;
 
+  const payloadBase64 = segmentoPayload
+    .replace(/-/g, "+")
+    .replace(/_/g, "/")
+    .padEnd(Math.ceil(segmentoPayload.length / 4) * 4, "=");
+
+  try {
+    const payload = JSON.parse(atob(payloadBase64));
+    return Number.isFinite(payload.exp) ? payload.exp * 1000 : null;
+  } catch {
+    return null;
+  }
+}
 
 function Iniciosesion() {
   const { values, errors, handleChange, handleBlur, validate } = useForm({ email: "", password: "" });
@@ -20,7 +35,6 @@ function Iniciosesion() {
     if (!valid) return;
 
     try {
-
       const res = await fetch("/api/usuarios/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -33,13 +47,41 @@ function Iniciosesion() {
         return;
       }
 
+      if (typeof data.token !== "string" || !data.token) {
+        toast(
+          "La API no devolvió un token de sesión. Reinicia el backend e inténtalo de nuevo.",
+          "error"
+        );
+        return;
+      }
+
+      const expiracionToken = obtenerExpiracionToken(data.token);
+      const expiracionRespuesta = Number(data.expiresAt);
+      const expiresAt =
+        Number.isFinite(expiracionRespuesta) && expiracionRespuesta > Date.now()
+          ? Math.min(expiracionRespuesta, expiracionToken)
+          : expiracionToken;
+
+      if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+        toast("El token recibido no tiene una expiración válida.", "error");
+        return;
+      }
+
       localStorage.setItem("usuario", JSON.stringify(data.data));
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("tokenExpiresAt", String(expiresAt));
+      window.dispatchEvent(new Event("auth-session-change"));
       toast("Inicio de sesión exitoso", "success");
       navigate(data.data?.rol === "administrador" ? "/admin" : "/");
-      setTimeout(() => {
+      window.setTimeout(() => {
+        if (localStorage.getItem("token") !== data.token) return;
         localStorage.removeItem("usuario");
-        toast("Vuelve a ingresar", "error");
-      }, 1600000);
+        localStorage.removeItem("token");
+        localStorage.removeItem("tokenExpiresAt");
+        window.dispatchEvent(new Event("auth-change"));
+        toast("Tu sesión expiró. Vuelve a iniciar sesión.", "error");
+        navigate("/login", { replace: true });
+      }, expiresAt - Date.now());
     } catch {
       toast("Error de conexión con el servidor", "error");
     }
