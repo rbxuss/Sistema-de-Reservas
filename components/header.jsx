@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaMoon, FaSun, FaUserCircle } from "react-icons/fa";
 import { useTheme } from "../components/ThemeContext.jsx";
 import "../styles/legacy/header.css";
@@ -14,6 +14,17 @@ function Header() {
     return guardado ? JSON.parse(guardado) : null;
   });
   const [menuUsuarioAbierto, setMenuUsuarioAbierto] = useState(false);
+
+  useEffect(() => {
+    const actualizarUsuario = () => {
+      const guardado = localStorage.getItem("usuario");
+      setUsuario(guardado ? JSON.parse(guardado) : null);
+      if (!guardado) setMenuUsuarioAbierto(false);
+    };
+
+    window.addEventListener("auth-change", actualizarUsuario);
+    return () => window.removeEventListener("auth-change", actualizarUsuario);
+  }, []);
 
   const links = [
     { to: "/", label: "Inicio" },
@@ -109,8 +120,11 @@ function Header() {
                   className="cabecera-sitio-opcion-cuenta cabecera-sitio-opcion-salir"
                   onClick={() => {
                     localStorage.removeItem("usuario");
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("tokenExpiresAt");
                     setUsuario(null);
                     setMenuUsuarioAbierto(false);
+                    window.dispatchEvent(new Event("auth-change"));
                     navigate("/");
                   }}
                 >
